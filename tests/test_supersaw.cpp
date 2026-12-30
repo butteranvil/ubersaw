@@ -15,7 +15,7 @@ static constexpr int32_t INT24_RANGE_VAL = 16777216;
 // Standalone copies of private helpers for direct testing.
 // These mirror the implementations in supersaw.h exactly.
 
-static inline int32_t Wrap24(int32_t val) { return (val << 8) >> 8; }
+static inline int32_t Wrap24(int32_t val) { return static_cast<int32_t>(static_cast<uint32_t>(val) << 8) >> 8; }
 
 static inline int32_t Mul24(int32_t a, int32_t b) {
     return Wrap24(static_cast<int64_t>(a) * b);

@@ -7,7 +7,7 @@ lockfile = true
 # Tasks wrap make: libDaisy's build system is a Makefile include.
 [tasks.test]
 description = "Clean build and run the desktop unit tests"
-run = "make -C tests clean test"
+run = ["make -C tests clean", "make -C tests test"]
 
 [tasks.build]
 description = "Clean build of the firmware (build/uebersaw.bin)"

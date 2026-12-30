@@ -95,7 +95,7 @@ The STM32H750 uses 32-bit integers. We emulate 24-bit overflow with:
 
 ```cpp
 int32_t Wrap24(int32_t val) {
-    return (val << 8) >> 8;  // Sign-extend from bit 23
+    return static_cast<int32_t>(static_cast<uint32_t>(val) << 8) >> 8;  // Sign-extend from bit 23
 }
 ```
 

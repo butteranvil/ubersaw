@@ -10,6 +10,9 @@ mise run test
 mise run build
 ```
 
+On a fresh clone, first do the one-time submodule and library setup in
+[build-guide.md](build-guide.md).
+
 This produces `build/uebersaw.bin`. Always rebuild first: an old `.bin` may still be there.
 
 ## 2. Flash
@@ -38,6 +41,8 @@ If step 1 plays far too low, the CV scaling is wrong. If step 4 sounds harsh or 
 the mixer.
 
 ## 4. Check with cables
+
+Set all knobs back to noon first: at an end stop, CV can only move a parameter one way.
 
 | Step | Patch | Expected |
 |---|---|---|

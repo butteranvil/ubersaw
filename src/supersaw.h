@@ -104,7 +104,8 @@ private:
     static inline int32_t Wrap24(int32_t val) {
         // Shift bit 23 into bit 31 (sign position), then arithmetic right
         // shift back — this sign-extends from 24 bits in a single operation.
-        return (val << 8) >> 8;
+        // Shift left as unsigned: shifting a negative value left is undefined.
+        return static_cast<int32_t>(static_cast<uint32_t>(val) << 8) >> 8;
     }
 
     /// Fixed-point multiply: (a * b) wrapped to 24 bits.
