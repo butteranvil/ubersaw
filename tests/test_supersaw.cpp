@@ -2393,3 +2393,78 @@ TEST_CASE("Mixer: aligned saws stay in range with either HPF") {
         CHECK(peak > 0.9f);
     }
 }
+
+// ============================================================================
+// Reference model: the 39C3 slide (docs/screenshot_algo.png)
+// ============================================================================
+
+struct SuperSawTestAccess {
+    static int32_t* saw(SuperSaw& s) { return s.saw_; }
+    static int32_t pitch(const SuperSaw& s) { return s.pitch_inc_; }
+    static int32_t spread(const SuperSaw& s) { return s.SpreadParam(); }
+    static int32_t detune(const SuperSaw& s) { return s.DetuneParam(); }
+    static void update(SuperSaw& s) { s.UpdateParams(); }
+    static int32_t next(SuperSaw& s) { return s.ProcessAuthentic(); }
+    static void nextStereo(SuperSaw& s, int32_t& l, int32_t& r) { s.ProcessAuthenticStereo(l, r); }
+};
+
+// Independent transcription of the slide, up to high_pass(). Where the slide
+// is silent: spread and detune are Q23 fractions, products keep full width,
+// and sum is not wrapped to int24_t because the ESP2 accumulator has 30 bits.
+struct SlideModel {
+    int64_t saw[7];
+
+    static int64_t int24(int64_t v) {
+        v &= 0xFFFFFF;
+        return v >= 0x800000 ? v - 0x1000000 : v;
+    }
+
+    int64_t next(int64_t pitch, int64_t spread, int64_t detune) {
+        static const int64_t detune_table[7] = {0, 128, -128, 816, -824, 1408, -1440};
+        int64_t sum = 0;
+        for (int i = 0; i < 7; i++) {
+            int64_t voice_detune = (detune_table[i] * (pitch * detune)) >> (23 + 7);
+            saw[i] = int24(saw[i] + pitch + voice_detune);
+            if (i == 0)
+                sum += saw[i];
+            else
+                sum += (saw[i] * spread) >> 23;
+        }
+        return sum;
+    }
+};
+
+TEST_CASE("Reference: authentic engine is bit-exact with the 39C3 slide") {
+    using A = SuperSawTestAccess;
+    for (float freq : {32.7f, 220.0f, 1046.5f, 8000.0f}) {
+        for (float detune : {0.0f, 0.1f, 0.5f, 1.0f}) {
+            for (float mix : {0.0f, 0.4f, 1.0f}) {
+                CAPTURE(freq);
+                CAPTURE(detune);
+                CAPTURE(mix);
+                SuperSaw mono, stereo;
+                for (SuperSaw* s : {&mono, &stereo}) {
+                    s->Init(96000.0f);
+                    s->SetFreq(freq);
+                    s->SetDetune(detune);
+                    s->SetMix(mix);
+                    s->SetSpread(0.0f);
+                    s->Trigger();
+                }
+                SlideModel ref;
+                for (int i = 0; i < 7; i++) ref.saw[i] = A::saw(mono)[i];
+
+                int mismatches = 0;
+                for (int n = 0; n < 48000; n++) {
+                    A::update(mono);
+                    A::update(stereo);
+                    int64_t want = ref.next(A::pitch(mono), A::spread(mono), A::detune(mono));
+                    int32_t l, r;
+                    A::nextStereo(stereo, l, r);
+                    if (A::next(mono) != want || l != want || r != want) mismatches++;
+                }
+                CHECK(mismatches == 0);
+            }
+        }
+    }
+}

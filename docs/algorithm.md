@@ -103,6 +103,17 @@ This is applied to the phase accumulators, where the overflow creates the saw ed
 applied to the mix sum: gearmulator's ESP emulation shows a 30-bit accumulator with saturating
 24-bit stores, so seven full-scale saws add up without wrapping.
 
+### Checking against the slide
+
+`tests/test_supersaw.cpp` contains an independent transcription of the 39C3 slide
+([screenshot_algo.png](screenshot_algo.png)). The authentic engine must match it bit for bit up to
+`high_pass()`. The slide leaves some things open, so these are our choices, not verified facts:
+
+- how `detune` and `spread` are scaled (Q23 here, full detune is about 1 semitone)
+- the knob curves (Szabo's measurements)
+- the body of `high_pass()` (one-pole here)
+- the width of `sum`: the slide says `int24_t`, but we keep the ESP2's wider accumulator
+
 ### Filter implementation
 
 The exact JP-8000 HPF type is not fully documented in the public reverse engineering data. Community analysis suggests a multi-pole SVF high-pass. The initial implementation uses a one-pole HPF for simplicity, with the roadmap prioritizing filter refinement as Phase 2. The one-pole captures the essential behavior (removing sub-fundamental content) while being stable and computationally trivial.

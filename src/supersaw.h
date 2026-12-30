@@ -93,6 +93,8 @@ public:
     void SetVoiceCount(int count);
 
 private:
+    friend struct SuperSawTestAccess;  // reference-model test reads internal state
+
     // -----------------------------------------------------------------------
     // 24-bit fixed-point helpers
     // -----------------------------------------------------------------------
@@ -132,10 +134,20 @@ private:
         return ClampOutput(Int24ToFloat(sum) * kOutputGain);
     }
 
-    /// Per-voice phase increment offset. pitch_x_detune stays in float until
-    /// the table multiply: truncating it first quantizes detune at low pitch.
-    static inline int32_t VoiceDetune(int32_t table, float pitch_x_detune) {
-        return static_cast<int32_t>(static_cast<float>(table) * pitch_x_detune / 128.0f);
+    /// Integer `detune` and `spread` arguments of the 39C3 slide's next(), in
+    /// Q23. The slide leaves their scaling open: full detune is calibrated to
+    /// ~1 semitone on the widest pair (0.0595 * 128 / 1440 = 0.00529).
+    int32_t DetuneParam() const {
+        return static_cast<int32_t>(detune_amount_ * 0.00529f * static_cast<float>(INT24_MAX));
+    }
+    int32_t SpreadParam() const {
+        return static_cast<int32_t>(mix_ * mix_ * static_cast<float>(INT24_MAX));
+    }
+
+    /// Slide: (detune_table[i] * (pitch * detune)) >> 7, with detune in Q23.
+    /// Full-width product: truncating pitch * detune first loses low-pitch detune.
+    static inline int32_t VoiceDetune(int32_t table, int64_t pitch_x_detune) {
+        return static_cast<int32_t>((table * pitch_x_detune) >> (23 + 7));
     }
 
     /// Convert a 24-bit signed integer to a normalized float [-1, 1].

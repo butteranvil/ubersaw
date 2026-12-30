@@ -285,17 +285,10 @@ int32_t SuperSaw::ProcessAuthentic() {
     // ====================================================================
 
     int32_t sum = 0;
+    const int64_t pitch_x_detune = static_cast<int64_t>(pitch_inc_) * DetuneParam();
+    const int32_t spread = SpreadParam();
 
     for (int i = 0; i < voice_count_; i++) {
-        // Calculate per-voice detuning:
-        //   voice_detune = (detune_table[i] * pitch_x_detune) >> 7
-        //
-        // Scaling: full detune (1.0) → ~1 semitone spread on widest pair.
-        //   max ratio = 2^(1/12) - 1 ≈ 0.0595
-        //   kMaxDetuneScaled = 0.0595 * 128 / 1440 ≈ 0.00529
-        static constexpr float kMaxDetuneScaled = 0.00529f;
-        float pitch_x_detune =
-            static_cast<float>(pitch_inc_) * detune_amount_ * kMaxDetuneScaled;
         int32_t voice_detune = VoiceDetune(kDetuneTable[i], pitch_x_detune);
 
         // Advance phase accumulator.
@@ -308,12 +301,7 @@ int32_t SuperSaw::ProcessAuthentic() {
         if (i == 0) {
             sum += saw_[i];
         } else {
-            // In the original, 'spread' is a 24-bit fixed-point multiply.
-            // We approximate with float for the mixing stage since the
-            // critical character comes from the oscillator arithmetic.
-            int32_t scaled = static_cast<int32_t>(
-                static_cast<float>(saw_[i]) * mix_ * mix_
-            );
+            int32_t scaled = Mul24Frac(saw_[i], spread);
             sum += scaled;
         }
     }
@@ -376,11 +364,10 @@ void SuperSaw::ProcessAuthenticStereo(int32_t& left, int32_t& right) {
 
     int32_t sum_l = 0;
     int32_t sum_r = 0;
+    const int64_t pitch_x_detune = static_cast<int64_t>(pitch_inc_) * DetuneParam();
+    const int32_t spread = SpreadParam();
 
     for (int i = 0; i < voice_count_; i++) {
-        static constexpr float kMaxDetuneScaled = 0.00529f;
-        float pitch_x_detune =
-            static_cast<float>(pitch_inc_) * detune_amount_ * kMaxDetuneScaled;
         int32_t voice_detune = VoiceDetune(kDetuneTable[i], pitch_x_detune);
 
         saw_[i] = Wrap24(saw_[i] + pitch_inc_ + voice_detune);
@@ -389,9 +376,7 @@ void SuperSaw::ProcessAuthenticStereo(int32_t& left, int32_t& right) {
             sum_l += saw_[i];
             sum_r += saw_[i];
         } else {
-            int32_t scaled = static_cast<int32_t>(
-                static_cast<float>(saw_[i]) * mix_ * mix_
-            );
+            int32_t scaled = Mul24Frac(saw_[i], spread);
             float pan_r = 0.5f + (i % 2 == 1 ? spread_ * 0.5f : -spread_ * 0.5f);
             float pan_l = 1.0f - pan_r;
             sum_l += static_cast<int32_t>(static_cast<float>(scaled) * pan_l * 2.0f);
