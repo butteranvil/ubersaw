@@ -195,9 +195,9 @@ float SuperSaw::Process() {
         int32_t raw = ProcessAuthentic();
         if (fixed_point_hpf_) {
             int32_t filtered = hpf24_.Process(raw);
-            return Int24ToFloat(filtered) * 0.3f;
+            return SumToOutput(filtered);
         } else {
-            return hpf_.Process(Int24ToFloat(raw) * 0.3f);
+            return ClampOutput(hpf_.Process(Int24ToFloat(raw) * kOutputGain));
         }
     } else {
         float raw = ProcessFloat();
@@ -214,11 +214,11 @@ void SuperSaw::ProcessStereo(float& left, float& right) {
         if (fixed_point_hpf_) {
             l24 = hpf24_.Process(l24);
             r24 = hpf24_r_.Process(r24);
-            left  = Int24ToFloat(l24) * 0.3f;
-            right = Int24ToFloat(r24) * 0.3f;
+            left  = SumToOutput(l24);
+            right = SumToOutput(r24);
         } else {
-            left  = hpf_.Process(Int24ToFloat(l24) * 0.3f);
-            right = hpf_r_.Process(Int24ToFloat(r24) * 0.3f);
+            left  = ClampOutput(hpf_.Process(Int24ToFloat(l24) * kOutputGain));
+            right = ClampOutput(hpf_r_.Process(Int24ToFloat(r24) * kOutputGain));
         }
     } else {
         ProcessFloatStereo(left, right);
@@ -234,9 +234,9 @@ void SuperSaw::ProcessBlock(float* out, size_t n) {
             int32_t raw = ProcessAuthentic();
             if (fixed_point_hpf_) {
                 int32_t filtered = hpf24_.Process(raw);
-                out[i] = Int24ToFloat(filtered) * 0.3f;
+                out[i] = SumToOutput(filtered);
             } else {
-                out[i] = hpf_.Process(Int24ToFloat(raw) * 0.3f);
+                out[i] = ClampOutput(hpf_.Process(Int24ToFloat(raw) * kOutputGain));
             }
         }
     } else {
@@ -256,11 +256,11 @@ void SuperSaw::ProcessBlockStereo(float* left, float* right, size_t n) {
             if (fixed_point_hpf_) {
                 l24 = hpf24_.Process(l24);
                 r24 = hpf24_r_.Process(r24);
-                left[i]  = Int24ToFloat(l24) * 0.3f;
-                right[i] = Int24ToFloat(r24) * 0.3f;
+                left[i]  = SumToOutput(l24);
+                right[i] = SumToOutput(r24);
             } else {
-                left[i]  = hpf_.Process(Int24ToFloat(l24) * 0.3f);
-                right[i] = hpf_r_.Process(Int24ToFloat(r24) * 0.3f);
+                left[i]  = ClampOutput(hpf_.Process(Int24ToFloat(l24) * kOutputGain));
+                right[i] = ClampOutput(hpf_r_.Process(Int24ToFloat(r24) * kOutputGain));
             }
         }
     } else {
@@ -278,9 +278,10 @@ int32_t SuperSaw::ProcessAuthentic() {
     // AUTHENTIC JP-8000 ALGORITHM — 24-bit fixed-point
     // ====================================================================
     // This matches the reverse-engineered TC170C140 ESP2 firmware.
-    // All arithmetic wraps at 24 bits, emulating the original hardware's
-    // natural integer overflow behavior.
-    // Returns raw 24-bit sum (caller applies HPF + normalization).
+    // Phase accumulators wrap at 24 bits: that overflow is the saw edge.
+    // The mix sum must NOT wrap: the ESP2 accumulates in 30 bits, so seven
+    // full-scale saws fit. Wrapping it folds the waveform.
+    // Returns the unwrapped sum (caller applies HPF + normalization).
     // ====================================================================
 
     int32_t sum = 0;
@@ -293,11 +294,9 @@ int32_t SuperSaw::ProcessAuthentic() {
         //   max ratio = 2^(1/12) - 1 ≈ 0.0595
         //   kMaxDetuneScaled = 0.0595 * 128 / 1440 ≈ 0.00529
         static constexpr float kMaxDetuneScaled = 0.00529f;
-        int32_t pitch_x_detune = static_cast<int32_t>(
-            static_cast<float>(pitch_inc_) * detune_amount_ * kMaxDetuneScaled
-        );
-        int32_t voice_detune = (static_cast<int64_t>(kDetuneTable[i]) * pitch_x_detune) >> 7;
-        voice_detune = Wrap24(voice_detune);
+        float pitch_x_detune =
+            static_cast<float>(pitch_inc_) * detune_amount_ * kMaxDetuneScaled;
+        int32_t voice_detune = VoiceDetune(kDetuneTable[i], pitch_x_detune);
 
         // Advance phase accumulator.
         // The sawtooth waveform IS the phase value — when the 24-bit
@@ -307,7 +306,7 @@ int32_t SuperSaw::ProcessAuthentic() {
 
         // Mix: center oscillator at full volume, side oscillators scaled
         if (i == 0) {
-            sum = Wrap24(sum + saw_[i]);
+            sum += saw_[i];
         } else {
             // In the original, 'spread' is a 24-bit fixed-point multiply.
             // We approximate with float for the mixing stage since the
@@ -315,7 +314,7 @@ int32_t SuperSaw::ProcessAuthentic() {
             int32_t scaled = static_cast<int32_t>(
                 static_cast<float>(saw_[i]) * mix_ * mix_
             );
-            sum = Wrap24(sum + scaled);
+            sum += scaled;
         }
     }
 
@@ -367,38 +366,36 @@ float SuperSaw::ProcessFloat() {
         }
     }
 
-    return sum * 0.15f;
+    return sum * kOutputGain;
 }
 
 void SuperSaw::ProcessAuthenticStereo(int32_t& left, int32_t& right) {
     // Same oscillator advancement as ProcessAuthentic, but accumulates
     // into separate L/R sums based on detune direction and spread.
-    // Returns raw 24-bit sums; caller applies HPF + normalization.
+    // Returns unwrapped sums; caller applies HPF + normalization.
 
     int32_t sum_l = 0;
     int32_t sum_r = 0;
 
     for (int i = 0; i < voice_count_; i++) {
         static constexpr float kMaxDetuneScaled = 0.00529f;
-        int32_t pitch_x_detune = static_cast<int32_t>(
-            static_cast<float>(pitch_inc_) * detune_amount_ * kMaxDetuneScaled
-        );
-        int32_t voice_detune = (static_cast<int64_t>(kDetuneTable[i]) * pitch_x_detune) >> 7;
-        voice_detune = Wrap24(voice_detune);
+        float pitch_x_detune =
+            static_cast<float>(pitch_inc_) * detune_amount_ * kMaxDetuneScaled;
+        int32_t voice_detune = VoiceDetune(kDetuneTable[i], pitch_x_detune);
 
         saw_[i] = Wrap24(saw_[i] + pitch_inc_ + voice_detune);
 
         if (i == 0) {
-            sum_l = Wrap24(sum_l + saw_[i]);
-            sum_r = Wrap24(sum_r + saw_[i]);
+            sum_l += saw_[i];
+            sum_r += saw_[i];
         } else {
             int32_t scaled = static_cast<int32_t>(
                 static_cast<float>(saw_[i]) * mix_ * mix_
             );
             float pan_r = 0.5f + (i % 2 == 1 ? spread_ * 0.5f : -spread_ * 0.5f);
             float pan_l = 1.0f - pan_r;
-            sum_l = Wrap24(sum_l + static_cast<int32_t>(static_cast<float>(scaled) * pan_l * 2.0f));
-            sum_r = Wrap24(sum_r + static_cast<int32_t>(static_cast<float>(scaled) * pan_r * 2.0f));
+            sum_l += static_cast<int32_t>(static_cast<float>(scaled) * pan_l * 2.0f);
+            sum_r += static_cast<int32_t>(static_cast<float>(scaled) * pan_r * 2.0f);
         }
     }
 
@@ -447,8 +444,8 @@ void SuperSaw::ProcessFloatStereo(float& left, float& right) {
         }
     }
 
-    left  = sum_l * 0.15f;
-    right = sum_r * 0.15f;
+    left  = sum_l * kOutputGain;
+    right = sum_r * kOutputGain;
 }
 
 // ============================================================================

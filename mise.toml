@@ -1,0 +1,14 @@
+[settings]
+lockfile = true
+
+[tools]
+"github:xpack-dev-tools/arm-none-eabi-gcc-xpack" = "10.3.1-2.3"
+
+# Tasks wrap make: libDaisy's build system is a Makefile include.
+[tasks.test]
+description = "Clean build and run the desktop unit tests"
+run = "make -C tests clean test"
+
+[tasks.build]
+description = "Clean build of the firmware (build/uebersaw.bin)"
+run = ["make clean", "make"]

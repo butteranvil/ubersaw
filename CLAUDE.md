@@ -15,20 +15,17 @@ git submodule update --init --recursive
 cd libDaisy && make && cd ..
 cd DaisySP && make && cd ..
 
-# build firmware (output: build/uebersaw.bin)
-make
-
-# clean rebuild
-make clean && make
+# clean firmware build (output: build/uebersaw.bin)
+mise run build
 
 # flash via DFU (hold BOOT, press RESET, release both, then:)
 make program-dfu
 
 # run desktop unit tests (no hardware needed)
-cd tests && make test
+mise run test
 ```
 
-**Toolchain:** `arm-none-eabi-gcc` v10.3-2021.10 (exact version required), `dfu-util`, GNU `make`
+**Toolchain:** `arm-none-eabi-gcc` v10.3 (pinned in `mise.toml`), `dfu-util`, GNU `make`
 
 ## Project Structure
 
@@ -69,22 +66,24 @@ docs/               — algorithm.md, build-guide.md, controls.md
 
 ## Key Conventions
 
-### Wrap24 After Every Arithmetic Op
+### Wrap24 on Phase, Never on the Mix Sum
 
-Every operation that could exceed 24-bit range MUST be followed by `Wrap24()`.
-This is critical for matching original hardware overflow behavior.
+Phase accumulator updates MUST be followed by `Wrap24()`: the overflow is the saw edge.
+The mix sum and HPF MUST NOT wrap: the ESP2 accumulates in 30 bits and saturates on store.
+Wrapping the sum folds the waveform (it hit ~49% of samples at full mix).
 
 ```cpp
 saw_[i] = Wrap24(saw_[i] + pitch_inc_ + voice_detune);
-sum = Wrap24(sum + saw_[i]);
+sum += saw_[i];  // no wrap
 ```
 
 ### Knob + CV Parameter Pattern
 
 All parameters follow: `final = clamp(knob + (cv_bipolar * 0.5), 0.0, 1.0)`
 
-- CV inputs are bipolar (-5V to +5V), ADC maps to 0.0-1.0
-- Reconstruct bipolar: `cv_bipolar = (cv_normalized - 0.5) * 2.0`
+- `GetAdcValue(CV_1..CV_8)` is already bipolar: -1.0 (-5V) to +1.0 (+5V), unpatched = 0.0
+- Knobs share those channels but only span 0V to +5V, so they read 0.0-1.0
+- Use `KnobPlusCv()` and `VoctToFreq()` from `src/voct.h`; never rescale CV by hand
 - Knob channels: `CV_5`-`CV_8`, CV channels: `CV_1`-`CV_4`
 
 ### Naming

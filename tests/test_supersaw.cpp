@@ -2,7 +2,9 @@
 #include "doctest.h"
 #include "supersaw.h"
 #include "voct.h"
+#include <algorithm>
 #include <cmath>
+#include <initializer_list>
 #include <vector>
 
 // Local copies of 24-bit constants to avoid C++14 ODR issues with constexpr
@@ -212,30 +214,48 @@ TEST_CASE("440 Hz produces correct period in authentic mode") {
 // VoctToFreq
 // ============================================================================
 
+// CV inputs use libDaisy's native range: DaisyPatchSM initializes CV_1..CV_8
+// with InitBipolarCv, so GetAdcValue() returns -1.0 (-5V) to +1.0 (+5V).
+
 TEST_CASE("VoctToFreq: knob midpoint with 0V CV gives middle C") {
-    // knob=0.5 → base_note=60, CV=0.5 → 0V → middle C (261.6 Hz)
-    float freq = VoctToFreq(0.5f, 0.5f);
-    CHECK(freq == doctest::Approx(261.6f).epsilon(0.01));
+    // An unpatched jack reads 0.0 and must not transpose.
+    float freq = VoctToFreq(0.0f, 0.5f);
+    CHECK(freq == doctest::Approx(261.6f).epsilon(0.001));
 }
 
 TEST_CASE("VoctToFreq: 1V/Oct tracking") {
-    // 1V increase = 1 octave up (double frequency)
-    // CV 0.5 = 0V, CV 0.6 = +1V (since (0.6-0.5)*10 = 1V)
-    float f0 = VoctToFreq(0.5f, 0.5f);
-    float f1 = VoctToFreq(0.6f, 0.5f);
-    CHECK(f1 / f0 == doctest::Approx(2.0f).epsilon(0.01));
+    // 1V = 0.2 of the 5V full scale = one octave
+    float f0 = VoctToFreq(0.0f, 0.5f);
+    CHECK(VoctToFreq(0.2f, 0.5f) / f0 == doctest::Approx(2.0f).epsilon(0.001));
+    CHECK(VoctToFreq(-0.2f, 0.5f) / f0 == doctest::Approx(0.5f).epsilon(0.001));
 }
 
 TEST_CASE("VoctToFreq: clamps to lower bound") {
-    // Extreme negative CV should clamp to >= 10 Hz
-    float freq = VoctToFreq(0.0f, 0.0f);  // -5V CV, knob at bottom
-    CHECK(freq >= 10.0f);
+    float freq = VoctToFreq(-1.0f, 0.0f);  // -5V CV, knob at bottom
+    CHECK(freq == doctest::Approx(10.0f));
 }
 
 TEST_CASE("VoctToFreq: clamps to upper bound") {
-    // Extreme positive CV should clamp to <= 20 kHz
     float freq = VoctToFreq(1.0f, 1.0f);  // +5V CV, knob at top
-    CHECK(freq <= 20000.0f);
+    CHECK(freq == doctest::Approx(20000.0f));
+}
+
+TEST_CASE("KnobPlusCv: unpatched CV leaves the knob value unchanged") {
+    CHECK(KnobPlusCv(0.0f, 0.0f) == doctest::Approx(0.0f));
+    CHECK(KnobPlusCv(0.3f, 0.0f) == doctest::Approx(0.3f));
+    CHECK(KnobPlusCv(1.0f, 0.0f) == doctest::Approx(1.0f));
+}
+
+TEST_CASE("KnobPlusCv: full-scale CV moves the parameter by half its range") {
+    CHECK(KnobPlusCv(0.5f, 1.0f) == doctest::Approx(1.0f));
+    CHECK(KnobPlusCv(0.5f, -1.0f) == doctest::Approx(0.0f));
+    CHECK(KnobPlusCv(0.5f, 0.5f) == doctest::Approx(0.75f));
+}
+
+TEST_CASE("KnobPlusCv: clamps to [0, 1]") {
+    CHECK(KnobPlusCv(0.9f, 1.0f) == 1.0f);
+    CHECK(KnobPlusCv(0.1f, -1.0f) == 0.0f);
+    CHECK(KnobPlusCv(-0.01f, 0.0f) == 0.0f);  // ADC offset at knob minimum
 }
 
 // ============================================================================
@@ -429,7 +449,7 @@ TEST_CASE("V/Oct tracks correctly across 5+ octaves via zero-crossings") {
 
 TEST_CASE("VoctToFreq produces correct frequencies across octaves") {
     // Verify V/Oct math at known MIDI note -> frequency mappings.
-    // With cv=0.5 (0V), total_note = 24 + knob*72
+    // With cv=0.0 (0V), total_note = 24 + knob*72
     // For MIDI note N: knob = (N - 24) / 72
     struct NoteTest { int midi_note; float expected_freq; const char* name; };
     NoteTest notes[] = {
@@ -444,19 +464,19 @@ TEST_CASE("VoctToFreq produces correct frequencies across octaves") {
     for (auto& n : notes) {
         CAPTURE(n.name);
         float knob = static_cast<float>(n.midi_note - 24) / 72.0f;
-        float freq = VoctToFreq(0.5f, knob);
+        float freq = VoctToFreq(0.0f, knob);
         CHECK(freq == doctest::Approx(n.expected_freq).epsilon(0.01));
     }
 }
 
 TEST_CASE("VoctToFreq: octave doubling via CV across range") {
     // +1V CV should double frequency regardless of base note.
-    // CV 0.5 = 0V, CV 0.6 = +1V
+    // CV 0.0 = 0V, CV 0.2 = +1V
     float knob_values[] = { 0.0f, 0.25f, 0.5f, 0.75f };
     for (float knob : knob_values) {
         CAPTURE(knob);
-        float f0 = VoctToFreq(0.5f, knob);
-        float f1 = VoctToFreq(0.6f, knob);
+        float f0 = VoctToFreq(0.0f, knob);
+        float f1 = VoctToFreq(0.2f, knob);
         // Skip if f1 is clamped at upper bound
         if (f1 < 20000.0f) {
             CHECK(f1 / f0 == doctest::Approx(2.0f).epsilon(0.01));
@@ -2275,5 +2295,101 @@ TEST_CASE("Fixed-point HPF: pitch tracking works at multiple frequencies") {
         rms = std::sqrt(rms / N);
         MESSAGE("Fixed-pt HPF @ " << freq << " Hz: RMS=" << rms);
         CHECK(rms > 0.001f);
+    }
+}
+
+// ============================================================================
+// Mixer headroom and detune resolution
+// ============================================================================
+
+TEST_CASE("Mixer: seven aligned saws sum without wrapping") {
+    // Zero detune and zero phases: all oscillators are identical, so full mix
+    // must be exactly 7x the center oscillator until the output saturates.
+    // Only phase accumulators wrap at 24 bits. The ESP2 sums in a 30-bit
+    // accumulator; wrapping the sum folds the waveform.
+    SuperSaw one, seven;
+    one.Init(96000.0f);
+    seven.Init(96000.0f);
+    one.SetVoiceCount(1);
+    for (SuperSaw* ss : {&one, &seven}) {
+        ss->SetFreq(110.0f);
+        ss->SetDetune(0.0f);
+        ss->SetMix(1.0f);
+        ss->SetAuthentic(true);
+    }
+    // Compare before detune's small non-zero floor separates the phases.
+    int compared = 0;
+    for (int i = 0; i < 2000; i++) {
+        float expected = one.Process() * 7.0f;
+        float actual = seven.Process();
+        if (std::fabs(expected) < 0.95f) {
+            // Skip the few samples around each saw edge
+            if (std::fabs(actual - expected) < 0.05f) compared++;
+        }
+    }
+    CHECK(compared > 1700);
+}
+
+TEST_CASE("Mixer: authentic and float modes have matching levels") {
+    // The voices beat over many seconds from random phases, so short windows
+    // swing by +/-30%. 60 s averages that out.
+    const int N = 96000 * 60;
+    for (float mix : {0.0f, 0.5f, 1.0f}) {
+        CAPTURE(mix);
+        double auth = 0.0, flt = 0.0;
+        for (float v : collectSamples(true, 220.0f, 0.5f, mix, 4000, N)) auth += v * v;
+        for (float v : collectSamples(false, 220.0f, 0.5f, mix, 4000, N)) flt += v * v;
+        double ratio = std::sqrt(auth / flt);
+        CHECK(ratio > 0.97);
+        CHECK(ratio < 1.03);
+    }
+}
+
+TEST_CASE("Detune: small amounts still beat at low pitch") {
+    // At 32.7 Hz and knob 0.1 the widest pair is ~1.7 cents off. Truncating
+    // the pitch * detune product early made this exactly zero: no movement.
+    SuperSaw ss;
+    ss.Init(96000.0f);
+    ss.SetFreq(32.7f);
+    ss.SetMix(1.0f);
+    ss.SetDetune(0.1f);
+    ss.SetAuthentic(true);
+    ss.Trigger();
+    for (int i = 0; i < 96000; i++) ss.Process();
+
+    auto window = [&ss]() {
+        double e = 0.0;
+        for (int i = 0; i < 29358; i++) { float v = ss.Process(); e += v * v; }
+        return std::sqrt(e / 29358);
+    };
+    double lo = 1e9, hi = 0.0;
+    for (int w = 0; w < 40; w++) {
+        double rms = window();
+        lo = std::min(lo, rms);
+        hi = std::max(hi, rms);
+    }
+    CHECK(hi / lo > 1.05);
+}
+
+TEST_CASE("Mixer: aligned saws stay in range with either HPF") {
+    // Aligned saws plus the HPF step response reach ~1.75 before limiting.
+    for (bool fixed : {true, false}) {
+        CAPTURE(fixed);
+        SuperSaw mono, stereo;
+        float peak = 0.0f;
+        for (SuperSaw* ss : {&mono, &stereo}) {
+            ss->Init(96000.0f);
+            ss->SetFreq(110.0f);
+            ss->SetDetune(0.0f);
+            ss->SetMix(1.0f);
+            ss->SetFixedPointHpf(fixed);
+        }
+        for (int i = 0; i < 9600; i++) {
+            float l, r;
+            stereo.ProcessStereo(l, r);
+            for (float v : {mono.Process(), l, r}) peak = std::max(peak, std::fabs(v));
+        }
+        CHECK(peak <= 1.0f);
+        CHECK(peak > 0.9f);
     }
 }

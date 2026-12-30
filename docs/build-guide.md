@@ -6,11 +6,16 @@
 
 Install **ARM GCC v10.3-2021.10**: this exact version is required for libDaisy compatibility.
 
-**macOS (Homebrew):**
+**macOS:** the compiler is pinned in `mise.toml`:
+
 ```bash
-brew install armmbed/formulae/arm-none-eabi-gcc
-brew install dfu-util
+mise install
+mise exec -- arm-none-eabi-gcc --version
 ```
+
+Older Intel-only installs (such as DaisyToolchain 0.2.0) fail on Apple Silicon without Rosetta
+with `bad CPU type in executable`. `dfu-util` is optional: you can flash from Chrome instead, see
+[hardware-test.md](hardware-test.md).
 
 **Linux (Ubuntu/Debian):**
 ```bash

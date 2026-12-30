@@ -7,12 +7,22 @@ static inline float fclamp(float val, float min, float max) {
     return val < min ? min : (val > max ? max : val);
 }
 
+// CV arguments use libDaisy's native DaisyPatchSM::GetAdcValue() range for
+// CV_1..CV_8: -1.0 (-5V) to +1.0 (+5V), 0.0 when nothing is patched.
+// Patch Init knobs share those channels but only span 0V..+5V: 0.0 to 1.0.
+
+/// Combine a knob with bipolar CV modulation, clamped to [0, 1].
+/// Full-scale CV (+/-5V) moves the parameter by half its range.
+static inline float KnobPlusCv(float knob, float cv_bipolar) {
+    return fclamp(knob + cv_bipolar * 0.5f, 0.0f, 1.0f);
+}
+
 /// Convert 1V/Oct CV + knob to frequency in Hz.
-/// cv_normalized: ADC value 0.0 (-5V) to 1.0 (+5V)
+/// cv_bipolar: -1.0 (-5V) to +1.0 (+5V)
 /// knob_normalized: 0.0 to 1.0
 /// Output clamped to [10 Hz, 20 kHz].
-static inline float VoctToFreq(float cv_normalized, float knob_normalized) {
-    float cv_voltage = (cv_normalized - 0.5f) * 10.0f;
+static inline float VoctToFreq(float cv_bipolar, float knob_normalized) {
+    float cv_voltage = cv_bipolar * 5.0f;
     float base_note = 24.0f + knob_normalized * 72.0f;
     float total_note = base_note + cv_voltage * 12.0f;
     float freq = 440.0f * powf(2.0f, (total_note - 69.0f) / 12.0f);

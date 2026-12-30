@@ -76,7 +76,7 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
     float knob_mix    = hw.GetAdcValue(CV_7);  // Knob 3: Mix / spread
     float knob_tone   = hw.GetAdcValue(CV_8);  // Knob 4: HPF tone offset
 
-    // ---- Read CV inputs (0.0 to 1.0, maps from -5V to +5V) ----
+    // ---- Read CV inputs (-1.0 to +1.0, maps from -5V to +5V) ----
     float cv_pitch  = hw.GetAdcValue(CV_1);    // CV 1: 1V/Oct
     float cv_detune = hw.GetAdcValue(CV_2);    // CV 2: Detune mod
     float cv_mix    = hw.GetAdcValue(CV_3);    // CV 3: Mix mod
@@ -109,16 +109,13 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
         float freq = VoctToFreq(cv_pitch, knob_pitch);
         supersaw.SetFreq(freq);
 
-        float detune_cv = (cv_detune - 0.5f) * 2.0f;
-        float detune = fclamp(knob_detune + detune_cv * 0.5f, 0.0f, 1.0f);
+        float detune = KnobPlusCv(knob_detune, cv_detune);
         supersaw.SetDetune(detune);
 
-        float mix_cv = (cv_mix - 0.5f) * 2.0f;
-        float mix = fclamp(knob_mix + mix_cv * 0.5f, 0.0f, 1.0f);
+        float mix = KnobPlusCv(knob_mix, cv_mix);
         supersaw.SetMix(mix);
 
-        float tone_cv = (cv_tone - 0.5f) * 2.0f;
-        float tone = fclamp(knob_tone + tone_cv * 0.5f, 0.0f, 1.0f);
+        float tone = KnobPlusCv(knob_tone, cv_tone);
         supersaw.SetFilterOffset(0.25f + tone * 1.5f);
 
         if (gate_trig) {
@@ -155,20 +152,17 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
     supersaw.SetFreq(freq);
 
     // Detune: knob + bipolar CV offset
-    float detune_cv = (cv_detune - 0.5f) * 2.0f;  // Map to -1..+1
-    float detune = fclamp(knob_detune + detune_cv * 0.5f, 0.0f, 1.0f);
+    float detune = KnobPlusCv(knob_detune, cv_detune);
     supersaw.SetDetune(detune);
 
     // Mix: knob + bipolar CV offset
-    float mix_cv = (cv_mix - 0.5f) * 2.0f;
-    float mix = fclamp(knob_mix + mix_cv * 0.5f, 0.0f, 1.0f);
+    float mix = KnobPlusCv(knob_mix, cv_mix);
     supersaw.SetMix(mix);
 
     // Tone: knob controls HPF offset from pitch-tracking
     // 0.0 = HPF well below fundamental (less filtering)
     // 1.0 = HPF at fundamental (maximum sub-fundamental removal)
-    float tone_cv = (cv_tone - 0.5f) * 2.0f;
-    float tone = fclamp(knob_tone + tone_cv * 0.5f, 0.0f, 1.0f);
+    float tone = KnobPlusCv(knob_tone, cv_tone);
     supersaw.SetFilterOffset(0.25f + tone * 1.5f);  // Range: 0.25x to 1.75x fundamental
 
     // ---- Trigger on gate rising edge or button press ----
@@ -214,6 +208,7 @@ int main(void) {
 
     // Initialize supersaw engine
     supersaw.Init(sample_rate);
+    supersaw.Trigger();  // random phases, so power-on is not a clipped unison
 
     // Initialize toggle switch (pin B8) and button (pin B7)
     toggle.Init(DaisyPatchSM::B8, hw.AudioCallbackRate());

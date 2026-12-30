@@ -119,6 +119,25 @@ private:
         return Wrap24(static_cast<int32_t>(prod >> 23));
     }
 
+    // Output gain, shared by both modes: leaves headroom for 7 summed saws.
+    static constexpr float kOutputGain = 0.15f;
+
+    static inline float ClampOutput(float out) {
+        return out > 1.0f ? 1.0f : (out < -1.0f ? -1.0f : out);
+    }
+
+    /// Scale a filtered 24-bit-format sum to output level. Rare peaks where
+    /// all saws align saturate, as the ESP2 does on store, instead of wrapping.
+    static inline float SumToOutput(int32_t sum) {
+        return ClampOutput(Int24ToFloat(sum) * kOutputGain);
+    }
+
+    /// Per-voice phase increment offset. pitch_x_detune stays in float until
+    /// the table multiply: truncating it first quantizes detune at low pitch.
+    static inline int32_t VoiceDetune(int32_t table, float pitch_x_detune) {
+        return static_cast<int32_t>(static_cast<float>(table) * pitch_x_detune / 128.0f);
+    }
+
     /// Convert a 24-bit signed integer to a normalized float [-1, 1].
     static inline float Int24ToFloat(int32_t val) {
         return static_cast<float>(val) / static_cast<float>(INT24_MAX);
@@ -245,14 +264,14 @@ private:
     void UpdateParams();
 
     /// Authentic 24-bit fixed-point processing (matches original hardware).
-    /// Returns raw 24-bit sum; caller applies HPF and normalization.
+    /// Returns the unwrapped sum (needs 26 bits); caller applies HPF and normalization.
     int32_t ProcessAuthentic();
 
     /// Floating-point processing (modern, clean alternative)
     float ProcessFloat();
 
     /// Stereo authentic: accumulate L/R sums with per-osc panning.
-    /// Returns raw 24-bit sums; caller applies HPF and normalization.
+    /// Returns unwrapped sums (need up to 27 bits); caller applies HPF and normalization.
     void ProcessAuthenticStereo(int32_t& left, int32_t& right);
 
     /// Stereo float: accumulate L/R sums with per-osc panning

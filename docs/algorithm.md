@@ -99,7 +99,9 @@ int32_t Wrap24(int32_t val) {
 }
 ```
 
-This must be applied after every arithmetic operation that could exceed 24-bit range: additions, multiplications, and the phase accumulator advance.
+This is applied to the phase accumulators, where the overflow creates the saw edge. It must not be
+applied to the mix sum: gearmulator's ESP emulation shows a 30-bit accumulator with saturating
+24-bit stores, so seven full-scale saws add up without wrapping.
 
 ### Filter implementation
 
