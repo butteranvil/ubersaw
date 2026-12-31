@@ -8,7 +8,7 @@ faceplate is a later project: it takes its hole positions from this board.
 - Width 10 HP. Board about 50 x 108 mm, all parts through-hole for hand soldering.
 - Controls stay at 6 knobs and 7 jacks: use what the engine does well, without clutter.
 - No button: it would only restart the phases, which the GATE jack already does.
-- Pots: 10K linear (stock, exact type and size to confirm). Jacks: PJ398SM (stock).
+- Pots: RV9312NO-KQ15A6.0-B10K-060, 10K linear, knurled shaft (stock). Jacks: PJ398SM (stock).
 - The board replaces the patch.Init() front. The patch.Init() firmware keeps working as it is.
 
 ## Controls and wiring
@@ -49,14 +49,14 @@ by about 1 % of full travel. A B100K pot would be off by 10 % and need a correct
 
 ## Power
 
-2x5 Eurorack header, +12 V to A5, -12 V to A1, GND to A4 and A7. The Patch SM has reverse polarity
+Keyed 2x5 Eurorack box header, +12 V to A5, -12 V to A1, GND to A4 and A7. The Patch SM has reverse polarity
 protection and makes 5 V (A6) and 3V3 (A10). Mark -12 V clearly on the board.
 
 ## Mechanics
 
 - The Patch SM hangs on four 2x5 headers behind the board, as on the patch.Init().
 - Its header pins come through to the front. Keep at least 1.3 mm between them and any part body.
-- Pot shoulder at 10 mm (RV9312NO drawing, to confirm for the 10K type), jack shoulder at 9 mm.
+- Pot shoulder at 10 mm (supplier drawing), jack shoulder at 9 mm.
 - Keep copper away under the jack barrels, or drill 3 mm, as the jack drawing advises.
 - Minimum distances between centres: knobs 19 mm, jacks 12 mm, knob to jack 15 mm.
 - The USB socket of the Patch SM must stay reachable from the side.
@@ -72,7 +72,8 @@ The mapping is a pure function with desktop tests.
 ## Checks before ordering boards
 
 1. Measure one real pot and jack against the drawings: body, legs, pins, shoulder height.
-2. Confirm the 10K pots: linear (B10K), same size and pins as the footprint.
+2. Check the side lugs of the pot in the paper print: the drawing does not give their position, so the
+   board has long slots.
 3. KiCad ERC and DRC without errors.
 4. Solder pins of the front parts against the power connector and headers on the back.
 5. Print the board 1:1 on paper and place real parts on it, with the Patch SM behind it.
