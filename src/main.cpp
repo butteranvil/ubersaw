@@ -9,14 +9,14 @@
 //   - 4 knobs, 4 CV inputs, 2 gate inputs
 //
 // Control mapping:
-//   Knob 1 (CV_5) — Pitch (coarse frequency select)
-//   Knob 2 (CV_6) — Detune (oscillator spread)
-//   Knob 3 (CV_7) — Mix (center vs. side oscillators)
-//   Knob 4 (CV_8) — Tone (HPF cutoff offset)
-//   CV 1           — 1V/Oct pitch input
-//   CV 2           — Detune CV modulation
-//   CV 3           — Mix CV modulation
-//   CV 4           — Tone CV modulation
+//   Knob 1 (CV_1) — Pitch (coarse frequency select)
+//   Knob 2 (CV_2) — Detune (oscillator spread)
+//   Knob 3 (CV_3) — Mix (center vs. side oscillators)
+//   Knob 4 (CV_4) — Tone (HPF cutoff offset)
+//   CV 1 (CV_5)    — 1V/Oct pitch input
+//   CV 2 (CV_6)    — Detune CV modulation
+//   CV 3 (CV_7)    — Mix CV modulation
+//   CV 4 (CV_8)    — Tone CV modulation
 //   Gate 1         — Note trigger (randomize phases)
 //   Toggle         — Authentic (24-bit) / Modern (float) mode
 //   Button         — Manual trigger
@@ -54,6 +54,13 @@ constexpr int kScopeModeCount = 4;
 uint32_t led_counter = 0;
 #endif
 
+// The patch.Init() panel LED sits on CV_OUT_2. SetLed() only drives the LED on
+// the Patch SM board itself, which is hidden behind the panel: drive both.
+static void SetPanelLed(bool on) {
+    hw.SetLed(on);
+    hw.WriteCvOut(CV_OUT_2, on ? 2.5f : 0.0f);
+}
+
 // ============================================================================
 // Audio callback — runs at interrupt priority, ~96000/4 = 24000 times/sec
 // ============================================================================
@@ -71,16 +78,16 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
     hw.ProcessAllControls();
 
     // ---- Read knobs (0.0 to 1.0) ----
-    float knob_pitch  = hw.GetAdcValue(CV_5);  // Knob 1: Coarse pitch
-    float knob_detune = hw.GetAdcValue(CV_6);  // Knob 2: Detune amount
-    float knob_mix    = hw.GetAdcValue(CV_7);  // Knob 3: Mix / spread
-    float knob_tone   = hw.GetAdcValue(CV_8);  // Knob 4: HPF tone offset
+    float knob_pitch  = hw.GetAdcValue(CV_1);  // Knob 1: Coarse pitch
+    float knob_detune = hw.GetAdcValue(CV_2);  // Knob 2: Detune amount
+    float knob_mix    = hw.GetAdcValue(CV_3);  // Knob 3: Mix / spread
+    float knob_tone   = hw.GetAdcValue(CV_4);  // Knob 4: HPF tone offset
 
     // ---- Read CV inputs (-1.0 to +1.0, maps from -5V to +5V) ----
-    float cv_pitch  = hw.GetAdcValue(CV_1);    // CV 1: 1V/Oct
-    float cv_detune = hw.GetAdcValue(CV_2);    // CV 2: Detune mod
-    float cv_mix    = hw.GetAdcValue(CV_3);    // CV 3: Mix mod
-    float cv_tone   = hw.GetAdcValue(CV_4);    // CV 4: Tone mod
+    float cv_pitch  = hw.GetAdcValue(CV_5);    // CV 1: 1V/Oct
+    float cv_detune = hw.GetAdcValue(CV_6);    // CV 2: Detune mod
+    float cv_mix    = hw.GetAdcValue(CV_7);    // CV 3: Mix mod
+    float cv_tone   = hw.GetAdcValue(CV_8);    // CV 4: Tone mod
 
     // ---- Read gate input ----
     bool gate = hw.gate_in_1.State();
@@ -231,15 +238,15 @@ int main(void) {
 #ifdef SCOPE_DEBUG
         // LED indicates test signal mode
         switch (scope_mode) {
-        case 0: hw.SetLed(false); break;
-        case 1: hw.SetLed(true); break;
-        case 2: hw.SetLed((led_counter / 500) % 2); break;  // slow blink
-        case 3: hw.SetLed((led_counter / 125) % 2); break;  // fast blink
+        case 0: SetPanelLed(false); break;
+        case 1: SetPanelLed(true); break;
+        case 2: SetPanelLed((led_counter / 500) % 2); break;  // slow blink
+        case 3: SetPanelLed((led_counter / 125) % 2); break;  // fast blink
         }
         led_counter++;
 #else
         // LED indicates gate activity
-        hw.SetLed(hw.gate_in_1.State());
+        SetPanelLed(hw.gate_in_1.State());
 #endif
 
         // Small delay to prevent tight-loop issues

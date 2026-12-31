@@ -84,7 +84,7 @@ All parameters follow: `final = clamp(knob + (cv_bipolar * 0.5), 0.0, 1.0)`
 - `GetAdcValue(CV_1..CV_8)` is already bipolar: -1.0 (-5V) to +1.0 (+5V), unpatched = 0.0
 - Knobs share those channels but only span 0V to +5V, so they read 0.0-1.0
 - Use `KnobPlusCv()` and `VoctToFreq()` from `src/voct.h`; never rescale CV by hand
-- Knob channels: `CV_5`-`CV_8`, CV channels: `CV_1`-`CV_4`
+- Knob channels: `CV_1`-`CV_4`, CV jack channels: `CV_5`-`CV_8` (as printed on the patch.Init())
 
 ### Naming
 
@@ -103,8 +103,8 @@ INT24_RANGE = 16777216   // 2^24
 ## Hardware (Daisy Patch Init)
 
 - STM32H750 ARM Cortex-M7 @ 480 MHz, hardware FPU
-- Knobs 1-4 → `CV_5`-`CV_8`, CV inputs 1-4 → `CV_1`-`CV_4`
-- Gate: `hw.gate_in_1.State()`, LED: `hw.SetLed(bool)`
+- Knobs 1-4 → `CV_1`-`CV_4`, CV inputs 1-4 → `CV_5`-`CV_8`
+- Gate: `hw.gate_in_1.State()`, LED: `SetPanelLed(bool)` (panel LED is on `CV_OUT_2`)
 - Hardware object: `DaisyPatchSM hw` (namespace `daisy::patch_sm`)
 - Audio callback constraints: no malloc, no blocking I/O
 - Estimated CPU load: ~5-10%, substantial headroom

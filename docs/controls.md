@@ -24,19 +24,19 @@
 
 | Knob | Label  | ADC Channel | Range | Function |
 |------|--------|-------------|-------|----------|
-| K1   | PITCH  | `CV_5`      | 0.0-1.0 | Coarse pitch select. Spans C1 (~32 Hz) to C7 (~2093 Hz). Sets the base note before V/Oct CV is applied. |
-| K2   | DETUNE | `CV_6`      | 0.0-1.0 | Detune spread amount. 0 = all oscillators in unison (single saw). Max = full JP-8000 detune spread. |
-| K3   | MIX    | `CV_7`      | 0.0-1.0 | Balance between center and side oscillators. 0 = center only. 1.0 = side oscillators at full volume. This is the JP-8000's "Mix" knob. |
-| K4   | TONE   | `CV_8`      | 0.0-1.0 | High-pass filter cutoff offset from the pitch-tracked default. Low = less filtering (more bass). High = HPF at/above fundamental (tighter, brighter). |
+| K1   | PITCH  | `CV_1`      | 0.0-1.0 | Coarse pitch select. Spans C1 (~32 Hz) to C7 (~2093 Hz). Sets the base note before V/Oct CV is applied. |
+| K2   | DETUNE | `CV_2`      | 0.0-1.0 | Detune spread amount. 0 = all oscillators in unison (single saw). Max = full JP-8000 detune spread. |
+| K3   | MIX    | `CV_3`      | 0.0-1.0 | Balance between center and side oscillators. 0 = center only. 1.0 = side oscillators at full volume. This is the JP-8000's "Mix" knob. |
+| K4   | TONE   | `CV_4`      | 0.0-1.0 | High-pass filter cutoff offset from the pitch-tracked default. Low = less filtering (more bass). High = HPF at/above fundamental (tighter, brighter). |
 
 ## CV inputs
 
 | Jack | Label | ADC Channel | Voltage | Function |
 |------|-------|-------------|---------|----------|
-| CV1  | V/OCT | `CV_1`      | -5V to +5V | 1V/Oct pitch control. 0V = reference pitch set by PITCH knob. Standard Eurorack V/Oct tracking. |
-| CV2  | DET   | `CV_2`      | -5V to +5V | Detune modulation. Bipolar: adds to DETUNE knob setting. |
-| CV3  | MIX   | `CV_3`      | -5V to +5V | Mix modulation. Bipolar: adds to MIX knob setting. |
-| CV4  | TONE  | `CV_4`      | -5V to +5V | Tone/HPF modulation. Bipolar: adds to TONE knob setting. |
+| CV1  | V/OCT | `CV_5`      | -5V to +5V | 1V/Oct pitch control. 0V = reference pitch set by PITCH knob. Standard Eurorack V/Oct tracking. |
+| CV2  | DET   | `CV_6`      | -5V to +5V | Detune modulation. Bipolar: adds to DETUNE knob setting. |
+| CV3  | MIX   | `CV_7`      | -5V to +5V | Mix modulation. Bipolar: adds to MIX knob setting. |
+| CV4  | TONE  | `CV_8`      | -5V to +5V | Tone/HPF modulation. Bipolar: adds to TONE knob setting. |
 
 ## Gate inputs
 
