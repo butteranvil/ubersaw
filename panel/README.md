@@ -9,7 +9,7 @@ Parts and knobs are in the [BOM](../docs/bom.md).
 
 ## Making the files
 
-You need `rackface` with support for artwork on the back (newer than version 0.5.0) and KiCad 10.
+You need `rackface` 0.6.0 or newer, for the artwork on the back, and KiCad 10.
 In the root of this repo:
 
 ```fish
