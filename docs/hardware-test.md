@@ -2,6 +2,12 @@
 
 Do these in order. Stop at the first step that fails: later steps depend on it.
 
+With a scope, use the illustrated [RTC1002 test manual](rtc1002-test-manual.pdf): it has the hookup,
+the expected signals and a results sheet.
+
+On the panel, `CV_1` to `CV_4` are the knobs (PITCH, DETUNE, MIX, TONE). The CV jacks are `CV_5`
+(1V/Oct), `CV_6` (detune), `CV_7` (mix) and `CV_8` (tone).
+
 ## 1. Build
 
 ```bash
@@ -37,8 +43,8 @@ Turn your monitoring level down first. Set the toggle to authentic mode.
 | 6 | Press the button | Slight change in tone, new random phases |
 | 7 | Flip the toggle | Similar pitch and level in both modes |
 
-If step 1 plays far too low, the CV scaling is wrong. If step 4 sounds harsh or folded, suspect
-the mixer.
+If step 1 plays about 185 Hz, the module still has old firmware with knobs and jacks swapped. If
+step 4 sounds harsh or folded, suspect the mixer.
 
 ## 4. Check with cables
 
@@ -46,15 +52,23 @@ Set all knobs back to noon first: at an end stop, CV can only move a parameter o
 
 | Step | Patch | Expected |
 |---|---|---|
-| 1 | 0V, 1V, 2V, 3V into CV 1 | One octave up per volt |
-| 2 | LFO into CV 2, 3 and 4 in turn | Moves around the knob position in both directions |
-| 3 | Gate into gate in 1 | LED follows the gate, phases change on each rising edge |
-| 4 | Scope on gate out 1 | Copy of the gate input |
+| 1 | Slow LFO into `CV_5`, `CV_6`, `CV_7`, `CV_8` in turn | Pitch, detune, mix, tone move, in that order |
+| 2 | 0V, 1V, 2V, 3V into `CV_5` | One octave up per volt |
+| 3 | Gate into `gate_in_1` | Panel LED follows the gate, phases change on each rising edge |
+| 4 | Scope on `gate_out_1` | Copy of the gate input |
+| 5 | Scope on `OUT_L` | A saw, sloping either way |
 
-Write down the measured frequency at each voltage in step 1. ADC tolerance can cause a small
+Step 1 matters: libDaisy's internal order for `CV_5` to `CV_8` does not match the patch.Init()
+schematic. If another parameter moves, note which jack does what.
+
+In step 5 the saw may be upside down. An open libDaisy report says the Patch SM outputs are inverted,
+with full scale at about 9 V ([issue 575](https://github.com/daisyaudio/libDaisy/issues/575)).
+
+Write down the measured frequency at each voltage in step 2. ADC tolerance can cause a small
 scale error, which would need per-unit calibration (not implemented).
 
 ## 5. CPU load
 
-Follow [scope-debug.md](scope-debug.md). Check float mode too: it calls `powf` for every
-oscillator on every sample.
+Build the test firmware with `mise run build-scope`, flash `build-scope/uebersaw.bin`, and follow test
+8 in the [manual](rtc1002-test-manual.pdf) or [scope-debug.md](scope-debug.md). Check float mode too:
+it calls `powf` for every oscillator on every sample.

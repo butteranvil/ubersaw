@@ -6,11 +6,13 @@ Zero overhead when disabled. Requires oscilloscope + audio probe.
 ## Build
 
 ```bash
-make clean && make scope-debug
-make program-dfu
+mise run build-scope
 ```
 
-Normal build (`make`) is completely unaffected.
+This writes `build-scope/uebersaw.bin`. The normal firmware in `build/` is not touched. Flash it from
+<https://flash.daisy.audio> in Chrome, and flash `build/uebersaw.bin` again when you are done.
+
+For step-by-step scope settings and pictures, see the [RTC1002 test manual](rtc1002-test-manual.pdf).
 
 ## Controls in Scope Debug Mode
 
@@ -44,7 +46,7 @@ Normal build (`make`) is completely unaffected.
 ### Block Size 2 Feasibility
 
 1. In `src/main.cpp`, change `SetAudioBlockSize(4)` to `(2)`
-2. Rebuild: `make clean && make scope-debug && make program-dfu`
+2. Rebuild with `mise run build-scope` and flash it
 3. New callback period = 20.83 us
 4. Feasible if pulse width < ~18 us (leaves headroom)
 5. Test both authentic and float modes

@@ -1,5 +1,6 @@
 # Build artifacts
 build/
+build-scope/
 
 # macOS
 .DS_Store

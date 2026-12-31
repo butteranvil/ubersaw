@@ -12,3 +12,7 @@ run = ["make -C tests clean", "make -C tests test"]
 [tasks.build]
 description = "Clean build of the firmware (build/uebersaw.bin)"
 run = ["make clean", "make"]
+
+[tasks.build-scope]
+description = "Clean build of the CPU/scope test firmware (build-scope/uebersaw.bin)"
+run = ["make BUILD_DIR=build-scope clean", "make BUILD_DIR=build-scope scope-debug"]
