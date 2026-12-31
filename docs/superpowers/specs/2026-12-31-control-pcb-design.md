@@ -33,7 +33,7 @@ Pin names are those of the Patch SM datasheet v1.0.5.
 | OUT L, OUT R jacks | B2, B1 | direct, 100 ohm on the Patch SM |
 | Toggle | B8 | to GND, internal pull-up; 2M series SPDT on-on, straight PCB pins |
 | LED, 3 mm | C1, CV_OUT_2 | direct, 100 ohm on the Patch SM; soft glow = running, full = gate |
-| Test pads | C8, C9, C10, B5, B6, B7, B9 | unused CV, gate, CV out and GPIO pins |
+| Test pads | C8, C9, C10, B5, B6, B7, B9 | unused CV, gate, CV out and GPIO pins; B5 copies the gate, B7 to GND restarts the phases |
 
 The switch contact of every input jack goes to GND, so an unpatched input reads 0 V.
 
@@ -63,8 +63,11 @@ polarity protection and makes 5 V (A6) and 3V3 (A10). Mark -12 V clearly on the 
   (2MS1T2B1M2QES, short lever): same pins. The body is 8.6 mm high, so it sits
   about 1 mm behind the faceplate; the 5.6 mm bushing still leaves room for the nut.
 - Keep copper away under the jack barrels, or drill 3 mm, as the jack drawing advises.
-- The USB socket of the Patch SM faces right, seen from the front, 11 mm in from the board edge:
+- The USB socket of the Patch SM faces right, seen from the front, 14 mm in from the board edge:
   reachable from the side with the module out of the case.
+
+MIX, TONE and FINE are turned 180 degrees, which keeps their pins away from the Patch SM headers.
+Their knobs go on at any angle or in steps that allow it.
 
 Centres in mm from the lower left corner of the 60.6 x 128.5 mm panel, y up, seen from the front.
 Agreed with the faceplate drawing: move a part only together with the panel.
@@ -88,6 +91,17 @@ rerouting: the poured copper alone can leave them cut off by other tracks.
 A second build for this board: `mise run build-board` writes `build-board/uebersaw.bin`. It differs
 in pin mapping, the FINE and WIDTH knobs, and stereo output. FINE moves the pitch by up to 1
 semitone each way. The mapping is a pure function with desktop tests.
+
+## Assembly
+
+The pots are 10 mm high, the jacks 9 mm. Put the pots, jacks, toggle and LED loosely in the board,
+mount the panel and tighten the nuts by hand, and only then solder. The jacks then stand 1 mm off
+the board. Soldering them flat first would bend the board when the nuts are tightened.
+
+## Calibration
+
+V/OCT has no calibration yet: 1 % gain error is 12 cents per octave. Measure 0 to 4 V on the finished
+module and add a correction in the firmware if needed.
 
 ## Checks before ordering boards
 

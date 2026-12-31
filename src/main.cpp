@@ -254,8 +254,8 @@ int main(void) {
     // Initialize gate logic
     gate_logic.Init();
 
-    // Start ADC for reading knobs and CV
-    hw.StartAdc();
+    // The ADC already runs: hw.Init() starts it. Starting it twice would
+    // calibrate during conversion, which the HAL reports as an error.
 
     // Start audio processing
     hw.StartAudio(AudioCallback);

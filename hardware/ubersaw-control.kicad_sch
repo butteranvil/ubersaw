@@ -7,7 +7,7 @@
 	(title_block
 		(title "ÜBERSAW control PCB")
 		(date "2026-12-31")
-		(rev "0.2")
+		(rev "0.3")
 		(company "Butter Anvil")
 		(comment 1 "Spec: docs/superpowers/specs/2026-12-31-control-pcb-design.md")
 	)
