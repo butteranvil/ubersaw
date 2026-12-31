@@ -2474,25 +2474,36 @@ TEST_CASE("Reference: authentic engine is bit-exact with the 39C3 slide") {
 // Own control board: FINE knob, status LED, stereo restart
 // ============================================================================
 
-TEST_CASE("FineRatio: centre is neutral, ends are one semitone") {
-    CHECK(FineRatio(0.5f) == doctest::Approx(1.0f).epsilon(0.00001));
-    CHECK(FineRatio(1.0f) == doctest::Approx(std::pow(2.0, 1.0 / 12.0)).epsilon(0.00001));
-    CHECK(FineRatio(0.0f) == doctest::Approx(std::pow(2.0, -1.0 / 12.0)).epsilon(0.00001));
-}
-
-TEST_CASE("FineRatio: clamps ADC readings outside 0..1") {
-    CHECK(FineRatio(-0.02f) == FineRatio(0.0f));
-    CHECK(FineRatio(1.02f) == FineRatio(1.0f));
-}
-
-TEST_CASE("StatusLed: full on with a gate, 10% duty glow without") {
-    int gate_on = 0, idle_on = 0;
-    for (uint32_t t = 0; t < 1000; t++) {
-        gate_on += StatusLed(true, t);
-        idle_on += StatusLed(false, t);
+TEST_CASE("StatusLed: full on with a gate, steady glow without") {
+    // System::Delay(1) waits 1 to 2 ms, so the loop may see only even or only
+    // odd ticks. The glow must be the same 20% in every case.
+    struct { uint32_t start, step; } loops[] = {{0, 1}, {0, 2}, {1, 2}};
+    for (auto& loop : loops) {
+        CAPTURE(loop.start);
+        CAPTURE(loop.step);
+        int gate_on = 0, idle_on = 0, n = 0;
+        for (uint32_t t = loop.start; t < 1000; t += loop.step, n++) {
+            gate_on += StatusLed(true, t);
+            idle_on += StatusLed(false, t);
+        }
+        CHECK(gate_on == n);
+        CHECK(idle_on * 5 == n);
     }
-    CHECK(gate_on == 1000);
-    CHECK(idle_on == 100);
+}
+
+TEST_CASE("TunedFreq: fine tuning stays inside the pitch limits") {
+    CHECK(TunedFreq(0.0f, 0.5f, 0.5f) == doctest::Approx(261.63f).epsilon(0.001));
+    CHECK(TunedFreq(0.0f, 0.5f, 1.0f) == doctest::Approx(277.18f).epsilon(0.001));
+    CHECK(TunedFreq(0.0f, 0.5f, -0.02f) == TunedFreq(0.0f, 0.5f, 0.0f));  // ADC offset
+    CHECK(TunedFreq(1.0f, 1.0f, 1.0f) == doctest::Approx(20000.0f));
+    CHECK(TunedFreq(-1.0f, 0.0f, 0.0f) == doctest::Approx(10.0f));
+}
+
+TEST_CASE("EitherChannel: finds the knob on one of two channels") {
+    // The other channel is an open input and reads about 0.
+    CHECK(EitherChannel(0.7f, 0.001f) == 0.7f);
+    CHECK(EitherChannel(-0.002f, 0.7f) == 0.7f);
+    CHECK(EitherChannel(-0.002f, -0.001f) == 0.0f);
 }
 
 TEST_CASE("Stereo: Trigger restarts both channels the same") {

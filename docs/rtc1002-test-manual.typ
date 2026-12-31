@@ -246,7 +246,7 @@ If another parameter moves, note it, and use the jack that changes *pitch* for t
 == Test 6: Seven saws in the spectrum
 #grid(columns: (1fr, 82mm), gutter: 6mm,
   [
-    + PITCH at noon, TONE at noon, DETUNE and MIX fully up.
+    + Unplug the pitch voltage of test 5. PITCH at noon, TONE at noon, DETUNE and MIX fully up.
     + Start with a time base of 200 ms/div: the lines need a long recording.
     + Press #key[FFT]. Set WINDOWS to *Hanning*, POINTS to the maximum (131072), Y-SCALING to *dBV*.
     + Horizontal #key[Scale] sets the span, #key[Position] the center. Aim for center 262 Hz and span about 50 Hz, or as narrow as the scope allows.

@@ -85,8 +85,8 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
     float knob_detune = hw.GetAdcValue(ADC_10);
     float knob_mix    = hw.GetAdcValue(ADC_11);
     float knob_tone   = hw.GetAdcValue(ADC_12);
-    float knob_fine   = hw.GetAdcValue(CV_5);
-    float knob_width  = hw.GetAdcValue(CV_6);
+    float knob_fine   = EitherChannel(hw.GetAdcValue(CV_5), hw.GetAdcValue(CV_7));  // pin C6
+    float knob_width  = EitherChannel(hw.GetAdcValue(CV_6), hw.GetAdcValue(CV_8));  // pin C7
 #else
     float knob_pitch  = hw.GetAdcValue(CV_1);  // Knob 1: Coarse pitch
     float knob_detune = hw.GetAdcValue(CV_2);  // Knob 2: Detune amount
@@ -173,10 +173,11 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
 #else
     // ---- Combine knob + CV for each parameter ----
     // Pitch: knob sets base, CV adds V/Oct
-    float freq = VoctToFreq(cv_pitch, knob_pitch);
 #ifdef UBERSAW_BOARD
-    freq *= FineRatio(knob_fine);
-    supersaw.SetSpread(fclamp(knob_width, 0.0f, 1.0f));
+    float freq = TunedFreq(cv_pitch, knob_pitch, knob_fine);
+    supersaw.SetSpread(knob_width);
+#else
+    float freq = VoctToFreq(cv_pitch, knob_pitch);
 #endif
     supersaw.SetFreq(freq);
 
