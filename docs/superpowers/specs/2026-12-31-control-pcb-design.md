@@ -29,7 +29,7 @@ Pin names are those of the Patch SM datasheet v1.0.5.
 | TONE jack | C2, CV_4 | same |
 | GATE jack | B10, GATE_IN_1 | rising edge restarts the phases |
 | OUT L, OUT R jacks | B2, B1 | direct, 100 ohm on the Patch SM |
-| Toggle | B8 | to GND, internal pull-up |
+| Toggle | B8 | to GND, internal pull-up; 2M series SPDT on-on, straight PCB pins |
 | LED, 3 mm | C1, CV_OUT_2 | direct, 100 ohm on the Patch SM |
 | Test pads | C8, C9, C10, B5, B6, B7, B9 | unused CV, gate, CV out and GPIO pins |
 
@@ -57,6 +57,8 @@ polarity protection and makes 5 V (A6) and 3V3 (A10). Mark -12 V clearly on the 
 - The Patch SM hangs on four 2x5 headers behind the board, as on the patch.Init().
 - Its header pins come through to the front. Keep at least 1.3 mm between them and any part body.
 - Pot shoulder at 10 mm (maker's drawing), jack shoulder at 9 mm.
+- Toggle: Tayda A-5751 (short lever) or Dailywell 2MS1T1B1M2QE. The body is 8.6 mm high, so it sits
+  about 1 mm behind the faceplate; the 5.6 mm bushing still leaves room for the nut.
 - Keep copper away under the jack barrels, or drill 3 mm, as the jack drawing advises.
 - Minimum distances between centres: knobs 19 mm, jacks 12 mm, knob to jack 15 mm.
 - The USB socket of the Patch SM must stay reachable from the side.
