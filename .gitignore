@@ -20,3 +20,10 @@ build-hardware/
 hardware/*.kicad_prl
 hardware/*-backups/
 build-board/
+
+# Faceplate: rackface makes these again; the board and the pictures are kept
+!panel/build/
+panel/build/*
+!panel/build/*.kicad_pcb
+!panel/build/*.kicad_pro
+!panel/build/preview*.png

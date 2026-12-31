@@ -29,6 +29,9 @@ The JP-8000's Supersaw oscillator — seven detuned sawtooth waves through a pit
 - 24-bit audio codec, stereo I/O
 - 4 CV inputs, 4 knobs, 2 gate inputs, 2 audio outputs
 
+Our own 12 HP version has a [control board](docs/superpowers/specs/2026-12-31-control-pcb-design.md),
+a [panel](panel/README.md) and a [BOM](docs/bom.md).
+
 ## Control mapping
 
 | Control   | Function           | Range / Notes                        |
