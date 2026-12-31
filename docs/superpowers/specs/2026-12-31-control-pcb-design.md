@@ -57,7 +57,8 @@ polarity protection and makes 5 V (A6) and 3V3 (A10). Mark -12 V clearly on the 
 - The Patch SM hangs on four 2x5 headers behind the board, as on the patch.Init().
 - Its header pins come through to the front. Keep at least 1.3 mm between them and any part body.
 - Pot shoulder at 10 mm (maker's drawing), jack shoulder at 9 mm.
-- Toggle: Tayda A-5751 (short lever) or Dailywell 2MS1T1B1M2QE. The body is 8.6 mm high, so it sits
+- Toggle: Tayda A-6087 (Dailywell 2MS1T1B1M2QES, long lever, as on the patch.Init()) or A-5751
+  (2MS1T2B1M2QES, short lever): same pins. The body is 8.6 mm high, so it sits
   about 1 mm behind the faceplate; the 5.6 mm bushing still leaves room for the nut.
 - Keep copper away under the jack barrels, or drill 3 mm, as the jack drawing advises.
 - Minimum distances between centres: knobs 19 mm, jacks 12 mm, knob to jack 15 mm.
