@@ -49,8 +49,8 @@ by about 1 % of full travel. A B100K pot would be off by 10 % and need a correct
 
 ## Power
 
-Keyed 2x5 Eurorack box header, +12 V to A5, -12 V to A1, GND to A4 and A7. The Patch SM has reverse polarity
-protection and makes 5 V (A6) and 3V3 (A10). Mark -12 V clearly on the board.
+Keyed 2x5 Eurorack box header, +12 V to A5, -12 V to A1, GND to A4 and A7. The Patch SM has reverse
+polarity protection and makes 5 V (A6) and 3V3 (A10). Mark -12 V clearly on the board.
 
 ## Mechanics
 
