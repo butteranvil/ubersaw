@@ -33,13 +33,17 @@ Pin names are those of the Patch SM datasheet v1.0.5.
 | OUT L, OUT R jacks | B2, B1 | direct, 100 ohm on the Patch SM |
 | Toggle | B8 | to GND, internal pull-up; 2M series SPDT on-on, straight PCB pins |
 | LED, 3 mm | C1, CV_OUT_2 | direct, 100 ohm on the Patch SM; soft glow = running, full = gate |
-| Test pads | C8, C9, C10, B5, B6, B7, B9 | unused CV, gate, CV out and GPIO pins; B5 copies the gate, B7 to GND restarts the phases |
+| Pot housings | GND | static from fingers must not reach the processor pins |
+| C1 to C4 | A2, A3, D9, D8 to GND | 100 nF, against noise on the four direct knobs |
+
+There are no test pads. Unused pins (C8, C9, C10, B5, B6, B7, B9) can be reached at the Patch SM
+sockets: B5 copies the gate, B7 to GND restarts the phases.
 
 The switch contact of every input jack goes to GND, so an unpatched input reads 0 V.
 
-The CV jacks use CV_1 to CV_4 on purpose. libDaisy's internal order for CV_5 to CV_8 does not match
-the published pinout. Only FINE and WIDTH are on those channels, and a mix-up there is a firmware
-change, not a new board.
+The Patch SM crosses CV_5 to CV_8 internally, and libDaisy undoes that, so channel `CV_5` is pin C6
+and so on. Source: sheet 4 of the
+[Patch SM schematic](https://daisy.nyc3.cdn.digitaloceanspaces.com/products/patch-sm/ES_Daisy_Patch_SM_Schematic.pdf).
 
 ### Why the knobs are split
 
@@ -96,16 +100,26 @@ semitone each way. The mapping is a pure function with desktop tests.
 
 The pots are 10 mm high, the jacks 9 mm, the toggle 8.6 mm. The panel is 2 mm thick.
 
-1. Put the pots, jacks, toggle and LED loosely in the board and mount the panel.
-2. Tighten the nuts of the pots and jacks by hand. The jacks then stand 1 mm off the board. Their
-   3.5 mm pins still come 0.9 mm through it.
-3. Keep the toggle flat on the board: its 3.3 mm pins would come only 0.3 mm through if the nut
-   pulled it up. Put its second nut behind the panel, to fill the 1.4 mm gap, and tighten the front
-   nut against that.
-4. Only then solder. Soldering the jacks flat first would bend the board when their nuts are
-   tightened.
+1. Capacitors C1 to C4, on the front.
+2. The four sockets and the power header, on the back. Their joints are on the front, where the
+   panel covers them later. Plug the sockets on the Patch SM to line them up, then take it off again.
+3. Screw the second nut of the toggle all the way down its thread: it fills the gap behind the panel.
+4. Put the pots, jacks, toggle and LED loosely in the board and mount the panel. Tighten the nuts of
+   the pots and jacks by hand. The jacks then stand 1 mm off the board.
+5. Keep the toggle flat on the board. Tighten its front nut against the one behind the panel.
+6. Hold TONE and WIDTH flat and straight: they have no nut.
+7. Solder everything from the back. Plug in the Patch SM last.
 
-These are sums from drawings. Measure one jack and one toggle before ordering boards.
+Soldering the jacks flat first would bend the board when their nuts are tightened. The jack pins
+come about 0.9 mm through the board, in the worst case 0.3 mm. Try a jack, a pot and the panel
+together before ordering boards.
+
+## Known limits
+
+- The CV jacks follow up to about 150 Hz. They are not meant for audio-rate modulation.
+- A gate restarts the phases at once, as on the JP-8000. Without a VCA that can click.
+- Protection against wrong voltages is that of the Patch SM, as on the patch.Init(). Do not patch
+  -12 V into GATE, and do not connect two outputs to each other.
 
 ## Calibration
 
