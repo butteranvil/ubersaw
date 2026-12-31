@@ -18,9 +18,10 @@ description = "Clean build of the CPU/scope test firmware (build-scope/uebersaw.
 run = ["make BUILD_DIR=build-scope clean", "make BUILD_DIR=build-scope scope-debug"]
 
 [tasks.check-hardware]
-description = "Electrical rules check of the control PCB schematic (KiCad 10)"
+description = "Electrical and board rules check of the control PCB (KiCad 10)"
 run = """
 CLI="$(command -v kicad-cli || echo /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli)"
 mkdir -p build-hardware
 "$CLI" sch erc --severity-all --exit-code-violations -o build-hardware/erc.rpt hardware/ubersaw-control.kicad_sch
+"$CLI" pcb drc --schematic-parity --severity-error --exit-code-violations -o build-hardware/drc.rpt hardware/ubersaw-control.kicad_pcb
 """
