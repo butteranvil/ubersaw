@@ -94,9 +94,18 @@ semitone each way. The mapping is a pure function with desktop tests.
 
 ## Assembly
 
-The pots are 10 mm high, the jacks 9 mm. Put the pots, jacks, toggle and LED loosely in the board,
-mount the panel and tighten the nuts by hand, and only then solder. The jacks then stand 1 mm off
-the board. Soldering them flat first would bend the board when the nuts are tightened.
+The pots are 10 mm high, the jacks 9 mm, the toggle 8.6 mm. The panel is 2 mm thick.
+
+1. Put the pots, jacks, toggle and LED loosely in the board and mount the panel.
+2. Tighten the nuts of the pots and jacks by hand. The jacks then stand 1 mm off the board. Their
+   3.5 mm pins still come 0.9 mm through it.
+3. Keep the toggle flat on the board: its 3.3 mm pins would come only 0.3 mm through if the nut
+   pulled it up. Put its second nut behind the panel, to fill the 1.4 mm gap, and tighten the front
+   nut against that.
+4. Only then solder. Soldering the jacks flat first would bend the board when their nuts are
+   tightened.
+
+These are sums from drawings. Measure one jack and one toggle before ordering boards.
 
 ## Calibration
 
