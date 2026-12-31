@@ -7,7 +7,7 @@
 	(title_block
 		(title "ÜBERSAW control PCB")
 		(date "2026-12-31")
-		(rev "0.1")
+		(rev "0.2")
 		(company "Butter Anvil")
 		(comment 1 "Spec: docs/superpowers/specs/2026-12-31-control-pcb-design.md")
 	)
@@ -2950,7 +2950,7 @@
 		)
 		(uuid "76b734b9-caf9-57ec-993d-cfad72a8c23d")
 	)
-	(text "KNOBS  RV9312NO B10K, knurled. PITCH, DETUNE, MIX, TONE run on 3V3: these pins are not 5 V inputs."
+	(text "KNOBS  RV9312NO B10K, TONE and WIDTH: Alpha tall trimmer B10K. PITCH, DETUNE, MIX, TONE run on 3V3: these pins are not 5 V inputs."
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
 		(effects
@@ -5924,7 +5924,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "ubersaw:RV9312NO_Vertical"
+		(property "Footprint" "ubersaw:RV09AF-40_TallTrimmer_Vertical"
 			(at 30.48 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -5956,7 +5956,7 @@
 				)
 			)
 		)
-		(property "Part" "RV9312NO-KQ15A6.0-B10K-060"
+		(property "Part" "RV09AF-40-25K-B10K"
 			(at 30.48 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -8784,7 +8784,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "ubersaw:RV9312NO_Vertical"
+		(property "Footprint" "ubersaw:RV09AF-40_TallTrimmer_Vertical"
 			(at 91.44 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -8816,7 +8816,7 @@
 				)
 			)
 		)
-		(property "Part" "RV9312NO-KQ15A6.0-B10K-060"
+		(property "Part" "RV09AF-40-25K-B10K"
 			(at 91.44 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -9797,7 +9797,7 @@
 				)
 			)
 		)
-		(property "Part" "2MS1T1B1M2QE"
+		(property "Part" "2MS1T1B1M2QES, Tayda A-6087"
 			(at 233.68 38.1 0)
 			(hide yes)
 			(show_name no)

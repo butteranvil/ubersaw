@@ -5,10 +5,12 @@ faceplate is a later project: it takes its hole positions from this board.
 
 ## Decisions
 
-- Width 10 HP. Board about 50 x 108 mm, all parts through-hole for hand soldering.
+- Width 12 HP, uneven layout with finger room. Board 59.6 x 109 mm, all parts through-hole for hand
+  soldering. The 10 HP version is in git at `6107e62`.
 - Controls stay at 6 knobs and 7 jacks: use what the engine does well, without clutter.
 - No button: it would only restart the phases, which the GATE jack already does.
-- Pots: RV9312NO-KQ15A6.0-B10K-060, 10K linear, knurled shaft (stock). Jacks: PJ398SM (stock).
+- Pots: RV9312NO-KQ15A6.0-B10K-060, 10K linear, knurled shaft (stock). TONE and WIDTH: Alpha tall
+  trimmer RV09AF-40-25K-B10K (Thonk). Jacks: PJ398SM (stock).
 - The board replaces the patch.Init() front. The patch.Init() firmware keeps working as it is.
 
 ## Controls and wiring
@@ -61,10 +63,25 @@ polarity protection and makes 5 V (A6) and 3V3 (A10). Mark -12 V clearly on the 
   (2MS1T2B1M2QES, short lever): same pins. The body is 8.6 mm high, so it sits
   about 1 mm behind the faceplate; the 5.6 mm bushing still leaves room for the nut.
 - Keep copper away under the jack barrels, or drill 3 mm, as the jack drawing advises.
-- Minimum distances between centres: knobs 19 mm, jacks 12 mm, knob to jack 15 mm.
-- The USB socket of the Patch SM must stay reachable from the side.
+- The USB socket of the Patch SM faces right, seen from the front, 11 mm in from the board edge:
+  reachable from the side with the module out of the case.
 
-A layout search with these rules found clean layouts at 10 HP, none at 8 HP.
+Centres in mm from the lower left corner of the 60.6 x 128.5 mm panel, y up, seen from the front.
+Agreed with the faceplate drawing: move a part only together with the panel.
+
+| Part | x, y | Part | x, y |
+|---|---|---|---|
+| PITCH | 14, 107 | V/OCT jack | 53.3, 110 |
+| FINE | 37.2, 97 | GATE jack | 53.3, 84 |
+| DETUNE | 22.8, 68.7 | DETUNE jack | 53.3, 70 |
+| MIX | 13.4, 38.4 | MIX jack | 53.3, 56 |
+| TONE | 37.4, 35.6 | TONE jack | 53.3, 42 |
+| WIDTH | 30.2, 18.3 | OUT L jack | 53.3, 28 |
+| Toggle, up = authentic | 12, 16 | OUT R jack | 53.3, 15 |
+| LED | 53.3, 97 | | |
+
+The ground pins of the Patch SM have their own 0.8 mm track to the power connector. Keep it when
+rerouting: the poured copper alone can leave them cut off by other tracks.
 
 ## Firmware
 
