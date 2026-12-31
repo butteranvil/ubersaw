@@ -14,12 +14,23 @@ static inline float TunedFreq(float cv_bipolar, float knob_pitch, float knob_fin
     return VoctToFreq(cv_bipolar, knob_pitch + semitones / 72.0f);
 }
 
-/// A 0..1 knob that sits on one of two channels, the other being an open input
-/// that reads about 0. Needed because libDaisy's order for CV_5..CV_8 does not
-/// match the Patch SM pinout: pin C6 is CV_5 by the datasheet and CV_7 by the code.
-static inline float EitherChannel(float a, float b) {
-    return fclamp(a > b ? a : b, 0.0f, 1.0f);
-}
+/// Keeps a short trigger visible: true while the gate is on and 50 ms after.
+class GateHold {
+public:
+    bool Process(bool gate, uint32_t now_ms) {
+        if (gate) {
+            until_ = now_ms + 50;
+            armed_ = true;
+        } else if (static_cast<int32_t>(until_ - now_ms) <= 0) {
+            armed_ = false;
+        }
+        return armed_;
+    }
+
+private:
+    uint32_t until_ = 0;
+    bool     armed_ = false;
+};
 
 /// Status LED: full on while a gate is present, otherwise a soft 20% glow that
 /// shows the firmware is running. Two ticks wide because System::Delay(1) takes

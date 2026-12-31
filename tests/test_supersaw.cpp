@@ -2405,6 +2405,7 @@ struct SuperSawTestAccess {
     static int32_t spread(const SuperSaw& s) { return s.SpreadParam(); }
     static int32_t detune(const SuperSaw& s) { return s.DetuneParam(); }
     static void update(SuperSaw& s) { s.UpdateParams(); }
+    static float targetDetune(const SuperSaw& s) { return s.target_detune_; }
     static int32_t next(SuperSaw& s) { return s.ProcessAuthentic(); }
     static void nextStereo(SuperSaw& s, int32_t& l, int32_t& r) { s.ProcessAuthenticStereo(l, r); }
 };
@@ -2499,11 +2500,16 @@ TEST_CASE("TunedFreq: fine tuning stays inside the pitch limits") {
     CHECK(TunedFreq(-1.0f, 0.0f, 0.0f) == doctest::Approx(10.0f));
 }
 
-TEST_CASE("EitherChannel: finds the knob on one of two channels") {
-    // The other channel is an open input and reads about 0.
-    CHECK(EitherChannel(0.7f, 0.001f) == 0.7f);
-    CHECK(EitherChannel(-0.002f, 0.7f) == 0.7f);
-    CHECK(EitherChannel(-0.002f, -0.001f) == 0.0f);
+TEST_CASE("GateHold: a short trigger keeps the LED on for 50 ms") {
+    GateHold hold;
+    CHECK_FALSE(hold.Process(false, 1000));
+    CHECK(hold.Process(true, 1001));    // 1 ms trigger
+    CHECK(hold.Process(false, 1002));
+    CHECK(hold.Process(false, 1050));
+    CHECK_FALSE(hold.Process(false, 1051));
+    CHECK(hold.Process(true, 0xFFFFFFF0u));  // survives the timer wrapping
+    CHECK(hold.Process(false, 0x00000005u));
+    CHECK_FALSE(hold.Process(false, 0x00000030u));
 }
 
 TEST_CASE("Stereo: Trigger restarts both channels the same") {
@@ -2529,4 +2535,53 @@ TEST_CASE("Stereo: Trigger restarts both channels the same") {
             CHECK(worst < 1e-6f);
         }
     }
+}
+
+TEST_CASE("Stereo: width keeps the level and does not add clipping") {
+    // Hard-panned voices used to double in amplitude: +2.7 dB and clipping.
+    for (bool authentic : {true, false}) {
+        CAPTURE(authentic);
+        double power[2] = {0.0, 0.0};
+        int clipped[2] = {0, 0};
+        for (int wide = 0; wide < 2; wide++) {
+            SuperSaw ss;
+            ss.Init(96000.0f);
+            ss.SetAuthentic(authentic);
+            ss.SetFreq(440.0f);
+            ss.SetDetune(0.5f);
+            ss.SetMix(1.0f);
+            ss.SetSpread(wide ? 1.0f : 0.0f);
+            ss.Trigger();
+            float l, r;
+            for (int i = 0; i < 5000; i++) ss.ProcessStereo(l, r);
+            for (int i = 0; i < 96000 * 30; i++) {
+                ss.ProcessStereo(l, r);
+                power[wide] += l * l + r * r;
+                clipped[wide] += (std::fabs(l) >= 1.0f) + (std::fabs(r) >= 1.0f);
+            }
+        }
+        double db = 10.0 * std::log10(power[1] / power[0]);
+        CAPTURE(db);
+        CAPTURE(clipped[0]);
+        CAPTURE(clipped[1]);
+        CHECK(std::fabs(db) < 0.3);
+        CHECK(clipped[1] < 96000 * 30 * 2 / 10000);  // under 0.01% of samples
+    }
+}
+
+TEST_CASE("Detune curve: smooth in small steps up to the top") {
+    // The 11th-order polynomial cancels large terms: in single precision it
+    // jumped backwards near the top of the knob.
+    SuperSaw ss;
+    ss.Init(96000.0f);
+    float previous = -1.0f;
+    int backwards = 0;
+    for (int i = 2000; i <= 20000; i++) {
+        ss.SetDetune(i / 20000.0f);
+        float now = SuperSawTestAccess::targetDetune(ss);
+        backwards += now < previous - 1e-6f;
+        previous = now;
+    }
+    CHECK(backwards == 0);
+    CHECK(previous == doctest::Approx(1.0f).epsilon(0.01));
 }

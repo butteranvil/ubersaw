@@ -99,25 +99,26 @@ void SuperSaw::SetDetune(float detune) {
     //
     // Polynomial: detune(x) = c0*x^11 + c1*x^10 + ... + c10*x + c11
     // Input x in [0,1], output ≈ [0.003, 1.0]
-    float x = detune;
-    if (x < 0.0f) x = 0.0f;
-    if (x > 1.0f) x = 1.0f;
+    double x = detune;
+    if (x < 0.0) x = 0.0;
+    if (x > 1.0) x = 1.0;
 
-    // Horner's method for numerical stability and efficiency
-    float shaped = ((((((((((10028.7312891634f * x
-                     - 50818.8652045924f) * x
-                     + 111363.4808729368f) * x
-                     - 138150.6761080548f) * x
-                     + 106649.6679158292f) * x
-                     - 53046.9642751875f) * x
-                     + 17019.9518580080f) * x
-                     - 3425.0836591318f) * x
-                     + 404.2703938388f) * x
-                     - 24.1878824391f) * x
-                     + 0.6717417634f) * x
-                     + 0.0030115596f;
+    // Horner's method. In double: the terms cancel to about 1 from 1e5, which
+    // in single precision made the curve jump backwards near the top.
+    double shaped = ((((((((((10028.7312891634 * x
+                     - 50818.8652045924) * x
+                     + 111363.4808729368) * x
+                     - 138150.6761080548) * x
+                     + 106649.6679158292) * x
+                     - 53046.9642751875) * x
+                     + 17019.9518580080) * x
+                     - 3425.0836591318) * x
+                     + 404.2703938388) * x
+                     - 24.1878824391) * x
+                     + 0.6717417634) * x
+                     + 0.0030115596;
 
-    target_detune_ = shaped;
+    target_detune_ = static_cast<float>(shaped);
 }
 
 void SuperSaw::SetMix(float mix) {
@@ -366,6 +367,10 @@ void SuperSaw::ProcessAuthenticStereo(int32_t& left, int32_t& right) {
 
     int32_t sum_l = 0;
     int32_t sum_r = 0;
+    // Equal-power width: a voice moves from 1/1 to sqrt(2)/0, so the level stays
+    // the same from mono to full width.
+    const float gain_near = sqrtf(1.0f + spread_);
+    const float gain_far  = sqrtf(1.0f - spread_);
     const int64_t pitch_x_detune = static_cast<int64_t>(pitch_inc_) * DetuneParam();
     const int32_t spread = SpreadParam();
 
@@ -379,10 +384,10 @@ void SuperSaw::ProcessAuthenticStereo(int32_t& left, int32_t& right) {
             sum_r += saw_[i];
         } else {
             int32_t scaled = Mul24Frac(saw_[i], spread);
-            float pan_r = 0.5f + (i % 2 == 1 ? spread_ * 0.5f : -spread_ * 0.5f);
-            float pan_l = 1.0f - pan_r;
-            sum_l += static_cast<int32_t>(static_cast<float>(scaled) * pan_l * 2.0f);
-            sum_r += static_cast<int32_t>(static_cast<float>(scaled) * pan_r * 2.0f);
+            float gain_r = i % 2 == 1 ? gain_near : gain_far;
+            float gain_l = i % 2 == 1 ? gain_far : gain_near;
+            sum_l += static_cast<int32_t>(static_cast<float>(scaled) * gain_l);
+            sum_r += static_cast<int32_t>(static_cast<float>(scaled) * gain_r);
         }
     }
 
@@ -396,6 +401,10 @@ void SuperSaw::ProcessFloatStereo(float& left, float& right) {
 
     float sum_l = 0.0f;
     float sum_r = 0.0f;
+    // Equal-power width: a voice moves from 1/1 to sqrt(2)/0, so the level stays
+    // the same from mono to full width.
+    const float gain_near = sqrtf(1.0f + spread_);
+    const float gain_far  = sqrtf(1.0f - spread_);
     float phase_inc = freq_hz_ / sample_rate_;
 
     static constexpr float kDetuneRatios[NUM_OSCS] = {
@@ -424,10 +433,10 @@ void SuperSaw::ProcessFloatStereo(float& left, float& right) {
             sum_r += saw_f_[i];
         } else {
             float val = saw_f_[i] * mix_ * mix_;
-            float pan_r = 0.5f + (i % 2 == 1 ? spread_ * 0.5f : -spread_ * 0.5f);
-            float pan_l = 1.0f - pan_r;
-            sum_l += val * pan_l * 2.0f;
-            sum_r += val * pan_r * 2.0f;
+            float gain_r = i % 2 == 1 ? gain_near : gain_far;
+            float gain_l = i % 2 == 1 ? gain_far : gain_near;
+            sum_l += val * gain_l;
+            sum_r += val * gain_r;
         }
     }
 

@@ -43,6 +43,8 @@ GateOutput   gate_logic;
 // State tracking
 bool prev_gate = false;
 bool prev_button = false;
+volatile bool gate_seen = false;  // set in the callback, so the LED misses no trigger
+GateHold gate_hold;
 
 #ifdef SCOPE_DEBUG
 // Test signal modes: button cycles through these
@@ -57,9 +59,11 @@ uint32_t led_counter = 0;
 
 // The patch.Init() panel LED sits on CV_OUT_2. SetLed() only drives the LED on
 // the Patch SM board itself, which is hidden behind the panel: drive both.
+// 3.5 V through the 100 ohm on the Patch SM lights any colour: about 15 mA for
+// a 2 V red LED, 4 mA for a 3.1 V green or blue one.
 static void SetPanelLed(bool on) {
     hw.SetLed(on);
-    hw.WriteCvOut(CV_OUT_2, on ? 2.5f : 0.0f);
+    hw.WriteCvOut(CV_OUT_2, on ? 3.5f : 0.0f);
 }
 
 // ============================================================================
@@ -85,8 +89,8 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
     float knob_detune = hw.GetAdcValue(ADC_10);
     float knob_mix    = hw.GetAdcValue(ADC_11);
     float knob_tone   = hw.GetAdcValue(ADC_12);
-    float knob_fine   = EitherChannel(hw.GetAdcValue(CV_5), hw.GetAdcValue(CV_7));  // pin C6
-    float knob_width  = EitherChannel(hw.GetAdcValue(CV_6), hw.GetAdcValue(CV_8));  // pin C7
+    float knob_fine   = hw.GetAdcValue(CV_5);
+    float knob_width  = hw.GetAdcValue(CV_6);
 #else
     float knob_pitch  = hw.GetAdcValue(CV_1);  // Knob 1: Coarse pitch
     float knob_detune = hw.GetAdcValue(CV_2);  // Knob 2: Detune amount
@@ -111,6 +115,7 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
     bool gate = hw.gate_in_1.State();
     bool gate_trig = (gate && !prev_gate);     // Rising edge detection
     prev_gate = gate;
+    if (gate) gate_seen = true;
 
     // ---- Read toggle switch for mode ----
     toggle.Debounce();
@@ -175,7 +180,7 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
     // Pitch: knob sets base, CV adds V/Oct
 #ifdef UBERSAW_BOARD
     float freq = TunedFreq(cv_pitch, knob_pitch, knob_fine);
-    supersaw.SetSpread(knob_width);
+    supersaw.SetSpread(fclamp(knob_width, 0.0f, 1.0f));
 #else
     float freq = VoctToFreq(cv_pitch, knob_pitch);
 #endif
@@ -272,11 +277,15 @@ int main(void) {
         }
         led_counter++;
 #else
-#ifdef UBERSAW_BOARD
-        SetPanelLed(StatusLed(hw.gate_in_1.State(), System::GetNow()));
-#else
         // LED indicates gate activity
-        SetPanelLed(hw.gate_in_1.State());
+        bool seen = gate_seen;
+        gate_seen = false;
+        uint32_t now = System::GetNow();
+        bool gate_led = gate_hold.Process(seen, now);
+#ifdef UBERSAW_BOARD
+        SetPanelLed(StatusLed(gate_led, now));
+#else
+        SetPanelLed(gate_led);
 #endif
 #endif
 
