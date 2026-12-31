@@ -7,6 +7,7 @@ faceplate is a later project: it takes its hole positions from this board.
 
 - Width 10 HP. Board about 50 x 108 mm, all parts through-hole for hand soldering.
 - Controls stay at 6 knobs and 7 jacks: use what the engine does well, without clutter.
+- No button: it would only restart the phases, which the GATE jack already does.
 - Pots: 10K linear (stock, exact type and size to confirm). Jacks: PJ398SM (stock).
 - The board replaces the patch.Init() front. The patch.Init() firmware keeps working as it is.
 
@@ -28,10 +29,9 @@ Pin names are those of the Patch SM datasheet v1.0.5.
 | TONE jack | C2, CV_4 | same |
 | GATE jack | B10, GATE_IN_1 | rising edge restarts the phases |
 | OUT L, OUT R jacks | B2, B1 | direct, 100 ohm on the Patch SM |
-| Button | B7 | to GND, internal pull-up |
 | Toggle | B8 | to GND, internal pull-up |
 | LED, 3 mm | C1, CV_OUT_2 | direct, 100 ohm on the Patch SM |
-| Test pads | C8, C9, C10, B5, B6, B9 | unused CV, gate and CV out pins |
+| Test pads | C8, C9, C10, B5, B6, B7, B9 | unused CV, gate, CV out and GPIO pins |
 
 The switch contact of every input jack goes to GND, so an unpatched input reads 0 V.
 
