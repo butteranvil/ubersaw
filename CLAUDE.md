@@ -11,9 +11,7 @@ JP-8000 supersaw recreation for Daisy Patch Init (Eurorack). 24-bit fixed-point,
 
 ```bash
 # first-time setup (submodules + libraries)
-git submodule update --init --recursive
-cd libDaisy && make && cd ..
-cd DaisySP && make && cd ..
+mise run libs   # also after a submodule update
 
 # clean firmware build (output: build/uebersaw.bin)
 mise run build
@@ -104,7 +102,7 @@ INT24_RANGE = 16777216   // 2^24
 
 - STM32H750 ARM Cortex-M7 @ 480 MHz, hardware FPU
 - Knobs 1-4 → `CV_1`-`CV_4`, CV inputs 1-4 → `CV_5`-`CV_8`
-- Gate: `hw.gate_in_1.State()`, LED: `SetPanelLed(bool)` (panel LED is on `CV_OUT_2`)
+- Gate: `hw.gate_in_1.State()`, LED: `SetPanelLed(volts)` (panel LED is on `CV_OUT_2`)
 - Hardware object: `DaisyPatchSM hw` (namespace `daisy::patch_sm`)
 - Audio callback constraints: no malloc, no blocking I/O
 - Estimated CPU load: ~5-10%, substantial headroom
@@ -123,5 +121,5 @@ defines the desired behavior. All tests must pass before considering work comple
 
 ## Current Phase
 
-Phases 1-4 mostly complete. 138 tests passing. Remaining: CPU profiling and
+Phases 1-4 mostly complete. 144 tests passing. Remaining: CPU profiling and
 block size experiment (need hardware). Next: Phase 5 extended features.

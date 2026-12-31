@@ -61,9 +61,11 @@ uint32_t led_counter = 0;
 // the Patch SM board itself, which is hidden behind the panel: drive both.
 // 3.5 V through the 100 ohm on the Patch SM lights any colour: about 15 mA for
 // a 2 V red LED, 4 mA for a 3.1 V green or blue one.
-static void SetPanelLed(bool on) {
-    hw.SetLed(on);
-    hw.WriteCvOut(CV_OUT_2, on ? 3.5f : 0.0f);
+constexpr float kLedOn = 3.5f;
+
+static void SetPanelLed(float volts) {
+    hw.SetLed(volts > 0.0f);
+    hw.WriteCvOut(CV_OUT_2, volts);
 }
 
 // ============================================================================
@@ -270,10 +272,10 @@ int main(void) {
 #ifdef SCOPE_DEBUG
         // LED indicates test signal mode
         switch (scope_mode) {
-        case 0: SetPanelLed(false); break;
-        case 1: SetPanelLed(true); break;
-        case 2: SetPanelLed((led_counter / 500) % 2); break;  // slow blink
-        case 3: SetPanelLed((led_counter / 125) % 2); break;  // fast blink
+        case 0: SetPanelLed(0.0f); break;
+        case 1: SetPanelLed(kLedOn); break;
+        case 2: SetPanelLed((led_counter / 500) % 2 ? kLedOn : 0.0f); break;  // slow blink
+        case 3: SetPanelLed((led_counter / 125) % 2 ? kLedOn : 0.0f); break;  // fast blink
         }
         led_counter++;
 #else
@@ -283,9 +285,9 @@ int main(void) {
         uint32_t now = System::GetNow();
         bool gate_led = gate_hold.Process(seen, now);
 #ifdef UBERSAW_BOARD
-        SetPanelLed(StatusLed(gate_led, now));
+        SetPanelLed(StatusLedVolts(gate_led));
 #else
-        SetPanelLed(gate_led);
+        SetPanelLed(gate_led ? kLedOn : 0.0f);
 #endif
 #endif
 

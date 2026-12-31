@@ -9,6 +9,16 @@ lockfile = true
 description = "Clean build and run the desktop unit tests"
 run = ["make -C tests clean", "make -C tests test"]
 
+[tasks.libs]
+description = "Rebuild libDaisy and DaisySP: once on a fresh clone, and after a submodule update"
+run = [
+  "git submodule update --init --recursive",
+  "make -C libDaisy clean",
+  "make -C libDaisy -j8",
+  "make -C DaisySP clean",
+  "make -C DaisySP -j8",
+]
+
 [tasks.build]
 description = "Clean build of the firmware (build/uebersaw.bin)"
 run = ["make clean", "make"]

@@ -58,8 +58,8 @@ Set all knobs back to noon first: at an end stop, CV can only move a parameter o
 | 4 | Scope on `gate_out_1` | Copy of the gate input |
 | 5 | Scope on `OUT_L` | A saw, sloping either way |
 
-Step 1 matters: libDaisy's internal order for `CV_5` to `CV_8` does not match the patch.Init()
-schematic. If another parameter moves, note which jack does what.
+Step 1 checks that every jack does what it should. If another parameter moves, note which jack does
+what.
 
 In step 5 the saw may be upside down. An open libDaisy report says the Patch SM outputs are inverted,
 with full scale at about 9 V ([issue 575](https://github.com/daisyaudio/libDaisy/issues/575)).

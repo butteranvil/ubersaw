@@ -225,7 +225,7 @@ Voltages marked "about" follow from that single report: note what you measure.]
 #expect[about *32.7 Hz* (C1) at the bottom and *2093 Hz* (C7) at the top, without jumps in between.]
 
 == Test 4: Are the CV jacks what we think?
-Do this before tuning. libDaisy's internal order for CV_5 to CV_8 does not match the schematic, so it needs proof.
+Do this before tuning, to be sure every jack does what it should.
 + Set all knobs to noon. Patch a slow LFO (about 1 Hz) into *CV_5* only. Watch and listen.
 + Move the LFO to CV_6, CV_7 and CV_8 in turn.
 

@@ -2475,21 +2475,11 @@ TEST_CASE("Reference: authentic engine is bit-exact with the 39C3 slide") {
 // Own control board: FINE knob, status LED, stereo restart
 // ============================================================================
 
-TEST_CASE("StatusLed: full on with a gate, steady glow without") {
-    // System::Delay(1) waits 1 to 2 ms, so the loop may see only even or only
-    // odd ticks. The glow must be the same 20% in every case.
-    struct { uint32_t start, step; } loops[] = {{0, 1}, {0, 2}, {1, 2}};
-    for (auto& loop : loops) {
-        CAPTURE(loop.start);
-        CAPTURE(loop.step);
-        int gate_on = 0, idle_on = 0, n = 0;
-        for (uint32_t t = loop.start; t < 1000; t += loop.step, n++) {
-            gate_on += StatusLed(true, t);
-            idle_on += StatusLed(false, t);
-        }
-        CHECK(gate_on == n);
-        CHECK(idle_on * 5 == n);
-    }
+TEST_CASE("StatusLedVolts: steady glow when idle, bright with a gate") {
+    // Steady levels, no pulsing: the LED track runs near the pitch input.
+    CHECK(StatusLedVolts(false) > 1.9f);
+    CHECK(StatusLedVolts(false) < 2.3f);
+    CHECK(StatusLedVolts(true) == doctest::Approx(3.5f));
 }
 
 TEST_CASE("TunedFreq: fine tuning stays inside the pitch limits") {
