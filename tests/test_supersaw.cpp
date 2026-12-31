@@ -2,6 +2,7 @@
 #include "doctest.h"
 #include "supersaw.h"
 #include "voct.h"
+#include "panel_io.h"
 #include <algorithm>
 #include <cmath>
 #include <initializer_list>
@@ -2465,6 +2466,56 @@ TEST_CASE("Reference: authentic engine is bit-exact with the 39C3 slide") {
                 }
                 CHECK(mismatches == 0);
             }
+        }
+    }
+}
+
+// ============================================================================
+// Own control board: FINE knob, status LED, stereo restart
+// ============================================================================
+
+TEST_CASE("FineRatio: centre is neutral, ends are one semitone") {
+    CHECK(FineRatio(0.5f) == doctest::Approx(1.0f).epsilon(0.00001));
+    CHECK(FineRatio(1.0f) == doctest::Approx(std::pow(2.0, 1.0 / 12.0)).epsilon(0.00001));
+    CHECK(FineRatio(0.0f) == doctest::Approx(std::pow(2.0, -1.0 / 12.0)).epsilon(0.00001));
+}
+
+TEST_CASE("FineRatio: clamps ADC readings outside 0..1") {
+    CHECK(FineRatio(-0.02f) == FineRatio(0.0f));
+    CHECK(FineRatio(1.02f) == FineRatio(1.0f));
+}
+
+TEST_CASE("StatusLed: full on with a gate, 10% duty glow without") {
+    int gate_on = 0, idle_on = 0;
+    for (uint32_t t = 0; t < 1000; t++) {
+        gate_on += StatusLed(true, t);
+        idle_on += StatusLed(false, t);
+    }
+    CHECK(gate_on == 1000);
+    CHECK(idle_on == 100);
+}
+
+TEST_CASE("Stereo: Trigger restarts both channels the same") {
+    // At zero spread L and R must stay identical through a trigger. A right
+    // filter that keeps its old state makes them differ (a click on one side).
+    for (bool authentic : {true, false}) {
+        for (bool fixed : {true, false}) {
+            CAPTURE(authentic);
+            CAPTURE(fixed);
+            SuperSaw ss;
+            ss.Init(96000.0f);
+            ss.SetAuthentic(authentic);
+            ss.SetFixedPointHpf(fixed);
+            ss.SetFreq(110.0f);
+            float l, r;
+            for (int i = 0; i < 5000; i++) ss.ProcessStereo(l, r);
+            ss.Trigger();
+            float worst = 0.0f;
+            for (int i = 0; i < 2000; i++) {
+                ss.ProcessStereo(l, r);
+                worst = std::max(worst, std::fabs(l - r));
+            }
+            CHECK(worst < 1e-6f);
         }
     }
 }

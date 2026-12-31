@@ -29,3 +29,8 @@ include $(SYSTEM_FILES_DIR)/Makefile
 .PHONY: scope-debug
 scope-debug: C_DEFS += -DSCOPE_DEBUG
 scope-debug: all
+
+# Our own control board: adds -DUBERSAW_BOARD (pin mapping, FINE, WIDTH, stereo)
+.PHONY: ubersaw-board
+ubersaw-board: C_DEFS += -DUBERSAW_BOARD
+ubersaw-board: all

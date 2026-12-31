@@ -19,3 +19,4 @@ DaisySP/build/
 build-hardware/
 hardware/*.kicad_prl
 hardware/*-backups/
+build-board/

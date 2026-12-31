@@ -158,7 +158,9 @@ void SuperSaw::Trigger() {
         saw_f_[i] = static_cast<float>(Rng()) / static_cast<float>(UINT32_MAX) * 2.0f - 1.0f;
     }
     hpf_.Reset();
+    hpf_r_.Reset();
     hpf24_.Reset();
+    hpf24_r_.Reset();
 }
 
 // ============================================================================

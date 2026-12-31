@@ -27,6 +27,7 @@
 #include "daisysp.h"
 #include "supersaw.h"
 #include "voct.h"
+#include "panel_io.h"
 #include "gate_output.h"
 
 using namespace daisy;
@@ -78,16 +79,33 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
     hw.ProcessAllControls();
 
     // ---- Read knobs (0.0 to 1.0) ----
+#ifdef UBERSAW_BOARD
+    // Our own control board: see docs/superpowers/specs/2026-12-31-control-pcb-design.md
+    float knob_pitch  = hw.GetAdcValue(ADC_9);
+    float knob_detune = hw.GetAdcValue(ADC_10);
+    float knob_mix    = hw.GetAdcValue(ADC_11);
+    float knob_tone   = hw.GetAdcValue(ADC_12);
+    float knob_fine   = hw.GetAdcValue(CV_5);
+    float knob_width  = hw.GetAdcValue(CV_6);
+#else
     float knob_pitch  = hw.GetAdcValue(CV_1);  // Knob 1: Coarse pitch
     float knob_detune = hw.GetAdcValue(CV_2);  // Knob 2: Detune amount
     float knob_mix    = hw.GetAdcValue(CV_3);  // Knob 3: Mix / spread
     float knob_tone   = hw.GetAdcValue(CV_4);  // Knob 4: HPF tone offset
+#endif
 
     // ---- Read CV inputs (-1.0 to +1.0, maps from -5V to +5V) ----
+#ifdef UBERSAW_BOARD
+    float cv_pitch  = hw.GetAdcValue(CV_1);
+    float cv_detune = hw.GetAdcValue(CV_2);
+    float cv_mix    = hw.GetAdcValue(CV_3);
+    float cv_tone   = hw.GetAdcValue(CV_4);
+#else
     float cv_pitch  = hw.GetAdcValue(CV_5);    // CV 1: 1V/Oct
     float cv_detune = hw.GetAdcValue(CV_6);    // CV 2: Detune mod
     float cv_mix    = hw.GetAdcValue(CV_7);    // CV 3: Mix mod
     float cv_tone   = hw.GetAdcValue(CV_8);    // CV 4: Tone mod
+#endif
 
     // ---- Read gate input ----
     bool gate = hw.gate_in_1.State();
@@ -156,6 +174,10 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
     // ---- Combine knob + CV for each parameter ----
     // Pitch: knob sets base, CV adds V/Oct
     float freq = VoctToFreq(cv_pitch, knob_pitch);
+#ifdef UBERSAW_BOARD
+    freq *= FineRatio(knob_fine);
+    supersaw.SetSpread(fclamp(knob_width, 0.0f, 1.0f));
+#endif
     supersaw.SetFreq(freq);
 
     // Detune: knob + bipolar CV offset
@@ -184,11 +206,15 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
 
     // ---- Generate audio ----
     for (size_t i = 0; i < size; i++) {
+#ifdef UBERSAW_BOARD
+        supersaw.ProcessStereo(OUT_L[i], OUT_R[i]);
+#else
         float sample = supersaw.Process();
 
         // Output to both channels (mono)
         OUT_L[i] = sample;
         OUT_R[i] = sample;
+#endif
     }
 
 #ifdef SCOPE_DEBUG
@@ -245,8 +271,12 @@ int main(void) {
         }
         led_counter++;
 #else
+#ifdef UBERSAW_BOARD
+        SetPanelLed(StatusLed(hw.gate_in_1.State(), System::GetNow()));
+#else
         // LED indicates gate activity
         SetPanelLed(hw.gate_in_1.State());
+#endif
 #endif
 
         // Small delay to prevent tight-loop issues

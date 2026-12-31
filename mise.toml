@@ -17,6 +17,10 @@ run = ["make clean", "make"]
 description = "Clean build of the CPU/scope test firmware (build-scope/uebersaw.bin)"
 run = ["make BUILD_DIR=build-scope clean", "make BUILD_DIR=build-scope scope-debug"]
 
+[tasks.build-board]
+description = "Clean build for our own control board (build-board/uebersaw.bin)"
+run = ["make BUILD_DIR=build-board clean", "make BUILD_DIR=build-board ubersaw-board"]
+
 [tasks.check-hardware]
 description = "Electrical and board rules check of the control PCB (KiCad 10)"
 run = """

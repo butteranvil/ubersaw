@@ -30,7 +30,7 @@ Pin names are those of the Patch SM datasheet v1.0.5.
 | GATE jack | B10, GATE_IN_1 | rising edge restarts the phases |
 | OUT L, OUT R jacks | B2, B1 | direct, 100 ohm on the Patch SM |
 | Toggle | B8 | to GND, internal pull-up; 2M series SPDT on-on, straight PCB pins |
-| LED, 3 mm | C1, CV_OUT_2 | direct, 100 ohm on the Patch SM |
+| LED, 3 mm | C1, CV_OUT_2 | direct, 100 ohm on the Patch SM; soft glow = running, full = gate |
 | Test pads | C8, C9, C10, B5, B6, B7, B9 | unused CV, gate, CV out and GPIO pins |
 
 The switch contact of every input jack goes to GND, so an unpatched input reads 0 V.
@@ -68,9 +68,9 @@ A layout search with these rules found clean layouts at 10 HP, none at 8 HP.
 
 ## Firmware
 
-A second build for this board, chosen at compile time. It differs in pin mapping, the FINE and WIDTH
-knobs, and stereo output. FINE moves the pitch by up to 1 semitone each way.
-The mapping is a pure function with desktop tests.
+A second build for this board: `mise run build-board` writes `build-board/uebersaw.bin`. It differs
+in pin mapping, the FINE and WIDTH knobs, and stereo output. FINE moves the pitch by up to 1
+semitone each way. The mapping is a pure function with desktop tests.
 
 ## Checks before ordering boards
 

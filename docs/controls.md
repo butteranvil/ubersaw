@@ -1,5 +1,9 @@
 # ÜBERSAW control mapping
 
+This page describes the patch.Init(). For our own control board, with the extra FINE and WIDTH
+knobs and stereo output, see
+[the board spec](superpowers/specs/2026-12-31-control-pcb-design.md).
+
 ## Panel layout
 
 ```
