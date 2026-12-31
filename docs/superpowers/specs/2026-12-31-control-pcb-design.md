@@ -56,7 +56,7 @@ polarity protection and makes 5 V (A6) and 3V3 (A10). Mark -12 V clearly on the 
 
 - The Patch SM hangs on four 2x5 headers behind the board, as on the patch.Init().
 - Its header pins come through to the front. Keep at least 1.3 mm between them and any part body.
-- Pot shoulder at 10 mm (supplier drawing), jack shoulder at 9 mm.
+- Pot shoulder at 10 mm (maker's drawing), jack shoulder at 9 mm.
 - Keep copper away under the jack barrels, or drill 3 mm, as the jack drawing advises.
 - Minimum distances between centres: knobs 19 mm, jacks 12 mm, knob to jack 15 mm.
 - The USB socket of the Patch SM must stay reachable from the side.
@@ -72,8 +72,8 @@ The mapping is a pure function with desktop tests.
 ## Checks before ordering boards
 
 1. Measure one real pot and jack against the drawings: body, legs, pins, shoulder height.
-2. Check the side lugs of the pot in the paper print: the drawing does not give their position, so the
-   board has long slots.
+2. Paper print: pot pins and side lugs match the holes, which follow the
+   [maker's drawing](https://www.taydaelectronics.com/datasheets/files/A-5622.pdf).
 3. KiCad ERC and DRC without errors.
 4. Solder pins of the front parts against the power connector and headers on the back.
 5. Print the board 1:1 on paper and place real parts on it, with the Patch SM behind it.
