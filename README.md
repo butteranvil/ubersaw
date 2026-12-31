@@ -1,5 +1,11 @@
 # ÜBERSAW
 
+<p align="center">
+  <a href="https://github.com/butteranvil"><img src="https://raw.githubusercontent.com/butteranvil/butteranvil/master/logos/butter-anvil-github.png" alt="Butter Anvil logo: a melting golden anvil" width="160"></a>
+</p>
+
+A module by [Butter Anvil](https://github.com/butteranvil).
+
 **A faithful recreation of the Roland JP-8000 supersaw algorithm for Eurorack.**
 
 ÜBERSAW runs the exact reverse-engineered supersaw algorithm from the Roland JP-8000 on the [Electro-Smith Daisy Patch Init](https://electro-smith.com/products/patch-init) hardware platform. Not an approximation — a true recreation using the 7-oscillator, 24-bit fixed-point architecture discovered by silicon-level reverse engineering of Roland's custom TC170C140 DSP chip, [presented at 39C3](https://www.youtube.com/watch?v=XM_q5T7wTpQ) (Chaos Communication Congress, December 2025).
@@ -47,8 +53,8 @@ The JP-8000's Supersaw oscillator — seven detuned sawtooth waves through a pit
 
 ```bash
 # Clone with submodules
-git clone --recurse-submodules https://github.com/yourname/uebersaw.git
-cd uebersaw
+git clone --recurse-submodules https://github.com/butteranvil/ubersaw.git
+cd ubersaw
 
 # Build the libraries (first time only)
 cd libDaisy && make && cd ..

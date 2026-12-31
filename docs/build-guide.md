@@ -43,8 +43,8 @@ git --version
 ### 1. Clone the repository with submodules
 
 ```bash
-git clone --recurse-submodules https://github.com/yourname/uebersaw.git
-cd uebersaw
+git clone --recurse-submodules https://github.com/butteranvil/ubersaw.git
+cd ubersaw
 ```
 
 If you already cloned without `--recurse-submodules`:

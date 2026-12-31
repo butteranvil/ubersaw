@@ -123,5 +123,5 @@ defines the desired behavior. All tests must pass before considering work comple
 
 ## Current Phase
 
-Phases 1-4 mostly complete. 60 tests passing. Remaining: CPU profiling and
+Phases 1-4 mostly complete. 138 tests passing. Remaining: CPU profiling and
 block size experiment (need hardware). Next: Phase 5 extended features.
