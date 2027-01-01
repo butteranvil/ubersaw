@@ -1,8 +1,0 @@
-Copyright (c) 2026 Butter Anvil. All rights reserved.
-
-This covers the panel drawing: art/, design.png, panel.toml and build/, and the
-Butter Anvil name and logo. Please do not make or sell panels with this drawing
-without asking first.
-
-The plain panel in plain/ is not part of this. It is open hardware under
-CERN-OHL-S-2.0, see ../hardware/LICENSE.

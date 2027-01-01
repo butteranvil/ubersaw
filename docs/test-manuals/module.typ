@@ -154,7 +154,7 @@ prototype still has that one, so flash it again.]
 
 #grid(columns: (88mm, 1fr), gutter: 5mm,
   box(width: 88mm, height: 128.5 * s)[#set align(left)
-    #box(width: 60.6 * s, height: 128.5 * s, clip: true, place(dx: -13.3 * s, dy: -1.2 * s, image("../../panel/build/preview.png", width: 87.1 * s)))
+    #box(width: 60.6 * s, height: 128.5 * s, clip: true, place(dx: -13.3 * s, dy: -1.2 * s, image("../../panel/build-bare/preview.png", width: 87.1 * s)))
     #place(top + left, box(width: 88mm, height: 128.5 * s)[
       #knob(14, 107, 9.5, "PITCH") #knob(37.2, 97, 6, "FINE") #knob(22.8, 68.7, 12, "DETUNE")
       #knob(13.4, 38.4, 9.5, "MIX") #knob(37.4, 35.6, 4, "TONE") #knob(30.2, 18.3, 4, "WIDTH")

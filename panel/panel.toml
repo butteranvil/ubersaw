@@ -1,3 +1,4 @@
+# The holes only. Centres in mm from the lower left corner, seen from the front.
 name = "UBERSAW"
 hp = 12
 mounting = "4"
@@ -81,18 +82,3 @@ y = 16
 type = "led-3mm"
 x = 53.3
 y = 97
-
-[[artwork]]
-file = "art/outputs.svg"
-holes = "embed"
-
-[[artwork]]
-file = "art/lines.svg"
-margin = 0.3
-
-[[artwork]]
-file = "art/anvil.svg"
-x = 27
-y = 54
-width = 28.94
-side = "back"

@@ -22,9 +22,7 @@ hardware/*-backups/
 build-board/
 build-scope-board/
 
-# Faceplate: rackface makes these again; the board and the pictures are kept
-!panel/build/
-panel/build/*
-!panel/build/*.kicad_pcb
-!panel/build/*.kicad_pro
-!panel/build/preview*.png
+# Bare faceplate: what builders need is kept, rackface makes the rest again
+panel/build/
+panel/build-bare/gerbers/
+panel/build-bare/*.kicad_prl

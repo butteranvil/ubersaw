@@ -32,8 +32,9 @@ The JP-8000's Supersaw oscillator — seven detuned sawtooth waves through a pit
 - 4 CV inputs, 4 knobs, 2 gate inputs, 2 audio outputs
 
 Our own 12 HP version has a [control board](docs/superpowers/specs/2026-12-31-control-pcb-design.md),
-a [panel](panel/README.md), a [plain panel](panel/plain) to order yourself, and a
-[BOM](docs/bom.md). There are test manuals for the [prototype](docs/test-manuals/prototype.pdf) and the [finished module](docs/test-manuals/module.pdf).
+a [bare panel](panel/README.md) for your own design, and a [BOM](docs/bom.md). There are test manuals
+for the [prototype](docs/test-manuals/prototype.pdf) and the
+[finished module](docs/test-manuals/module.pdf).
 
 ## Control mapping
 
@@ -113,9 +114,9 @@ See [docs/algorithm.md](docs/algorithm.md) for the complete technical breakdown.
 | What | Licence |
 |---|---|
 | Firmware, tests and docs, except the 39C3 slide in `docs/screenshot_algo.png` | [MIT](LICENSE) |
-| Control board in `hardware/` and the plain panel in `panel/plain/` | [CERN-OHL-S-2.0](hardware/LICENSE): build and sell it, but share your changes |
+| Control board in `hardware/` and the bare panel in `panel/` | [CERN-OHL-S-2.0](hardware/LICENSE): build and sell it, but share your changes |
 | Library parts from others in `hardware/lib/` | [their own](hardware/lib/LICENSES.md) |
-| Panel drawing, and the Butter Anvil name and logo | [all rights reserved](panel/LICENSE) |
+| The Butter Anvil name and logo | all rights reserved |
 
 Source location of the hardware: <https://github.com/butteranvil/ubersaw>. If you sell your own
 version, please use your own name and logo.
