@@ -37,15 +37,15 @@ Turn your monitoring level down first. Set the toggle to authentic mode.
 
 | Step | Action | Expected |
 |---|---|---|
-| 1 | All knobs at noon | Steady tone near middle C (262 Hz) |
-| 2 | PITCH fully down, then up | About 33 Hz, then about 2093 Hz |
+| 1 | All knobs at noon | Steady tone near middle C: 200 to 300 Hz |
+| 2 | PITCH fully down, then up | About 33 Hz, then about 2093 Hz, both up to 3 semitones off |
 | 3 | MIX fully down | One plain saw |
 | 4 | MIX up, DETUNE from low to high | Slow beating, then a wide supersaw, no crackle |
 | 5 | TONE from low to high | Bass gets thinner |
 | 6 | Press the button | Slight change in tone, new random phases |
 | 7 | Flip the toggle | Similar pitch and level in both modes |
 
-If step 1 plays about 185 Hz, the module still has old firmware with knobs and jacks swapped. If
+If step 2 ends at about 1 kHz, the module still has old firmware with knobs and jacks swapped. If
 step 4 sounds harsh or folded, suspect the mixer.
 
 ## 4. Check with cables

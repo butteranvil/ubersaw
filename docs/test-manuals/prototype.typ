@@ -50,6 +50,10 @@
 
 #wiretap([OUT_L], [gate_out_1])
 
+#note[Let a computer read and set the scope (optional).][Run a network cable from the LAN socket on the back to your router. Press
+#key[SETUP], open the interface settings, choose ETHERNET and note the IP address (use DHCP). The scope takes SCPI text commands on
+port 5025. A coding agent can then set the scales, take the readings and compare the waveform, while you turn the knobs.]
+
 == Flash the normal firmware
 + Connect USB. Hold BOOT, press and release RESET, then release BOOT.
 + Open #link("https://flash.daisy.audio")[flash.daisy.audio] in Chrome, connect, choose
@@ -162,9 +166,9 @@ Voltages marked "about" follow from that single report: note what you measure.]
   [
     + All knobs at noon, nothing in the CV jacks.
     + Time base 1 ms/div, 1 V/div. Read Frequency and Peak Peak.
-    #expect[close to *262 Hz* (middle C). Knobs are never exactly at noon, so 230 to 300 Hz is fine. The shape
+    #expect[close to *262 Hz* (middle C). Knobs are never exactly at noon, and the inputs have a small offset, so 200 to 300 Hz is fine. The shape
     changes slowly, and the height with it: about 2.7 to 5 Vpp.]
-    *About 185 Hz* means old firmware, with knobs and jacks swapped: rebuild and flash again.
+    Lower than that? Test 3 shows whether the module has old firmware.
   ],
   screen("figures/noon.csv", y: (-0.4444, 0.4444), xlab: [Simulated: all knobs at noon, 1 ms/div, 1 V/div]),
 )
@@ -184,7 +188,10 @@ Voltages marked "about" follow from that single report: note what you measure.]
 == Test 3: Pitch range
 + Stay on the single saw. Turn PITCH fully down and read Frequency. Use 5 ms/div.
 + Turn PITCH fully up and read again. Use 100 µs/div.
-#expect[about *32.7 Hz* (C1) at the bottom and *2093 Hz* (C7) at the top, without jumps in between.]
+#expect[ideally *32.7 Hz* (C1) at the bottom and *2093 Hz* (C7) at the top, without jumps in between. The inputs are not calibrated, so up to
+3 semitones lower or higher at both ends is normal: about 27 to 39 Hz, and 1.8 to 2.5 kHz. The first prototype gave 28.4 Hz and 1.93 kHz.
+This shift does not make the octaves wrong: test 5 checks those.]
+*About 1 kHz at the top* means old firmware, with knobs and jacks swapped: rebuild and flash again.
 
 == Test 4: Are the CV jacks what we think?
 Do this before tuning, to be sure every jack does what it should.
@@ -209,7 +216,7 @@ If another parameter moves, note it, and use the jack that changes *pitch* for t
 == Test 6: Seven saws in the spectrum
 #grid(columns: (1fr, 82mm), gutter: 6mm,
   [
-    + Unplug the pitch voltage of test 5. PITCH at noon, TONE at noon, DETUNE and MIX fully up.
+    + Unplug the pitch voltage of test 5. With MIX down, set PITCH to about 262 Hz. Then TONE to noon, DETUNE and MIX fully up.
     + Start with a time base of 200 ms/div: the lines need a long recording.
     + Press #key[FFT]. Set WINDOWS to *Hanning*, POINTS to the maximum (131072), Y-SCALING to *dBV*.
     + Horizontal #key[Scale] sets the span, #key[Position] the center. Aim for center 262 Hz and span about 50 Hz, or as narrow as the scope allows.
@@ -336,7 +343,7 @@ knobs do the wrong things, or nothing. Only the pulse width counts.]
   [You see], [Try],
   [No signal at all], [Press RESET. Check the case power, the cable in OUT_L and the ground clip. Flash again.],
   [Voltages 10 times too high or low], [The PROBE setting is wrong: x10 with a probe on 10:1, x1 with a jack to BNC adapter.],
-  [Pitch about 185 Hz at noon], [Old firmware with swapped knobs and jacks.],
+  [PITCH fully up gives only about 1 kHz], [Old firmware with swapped knobs and jacks. Flash a fresh build.],
   [The picture runs or jumps], [Set the trigger level in the middle. With detuned saws, use #key[SINGLE].],
   [Hum or a thick, fuzzy line], [Check both ground clips. Unplug USB while measuring audio.],
   [Harsh or folded saw with MIX up], [Save a screenshot: it may be a mixer fault in the firmware.],
@@ -355,14 +362,14 @@ knobs do the wrong things, or nothing. Only the pulse width counts.]
 
 #table(columns: (auto, 1.5fr, 1fr, 1fr, auto),
   [Test], [Reading], [Expected], [Measured], [OK?],
-  [1 First tone], [Frequency, knobs at noon], [262 Hz (230 to 300)], [], [],
+  [1 First tone], [Frequency, knobs at noon], [262 Hz (200 to 300)], [], [],
   [], [Peak to peak], [about 2.7 to 5 V], [], [],
   [2 Clean saw], [Peak to peak], [about 2.7 V], [], [],
   [], [Slope: rising or falling], [either], [], [],
-  [3 Range], [PITCH fully down], [32.7 Hz], [], [],
-  [], [PITCH fully up], [2093 Hz], [], [],
+  [3 Range], [PITCH fully down], [32.7 Hz (27 to 39)], [], [],
+  [], [PITCH fully up], [2093 Hz (1760 to 2490)], [], [],
   [4 CV jacks], [CV_5 / CV_6 / CV_7 / CV_8 change], [pitch / detune / mix / tone], [], [],
-  [6 Spectrum], [Outer lines at noon pitch], [246 and 277 Hz], [], [],
+  [6 Spectrum], [Outer lines, PITCH at 262 Hz], [246 and 277 Hz], [], [],
   [], [Number of lines, MIX up / down], [7 (5 if merged) / 1], [], [],
   [7 Gates], [gate_out_1 low / high], [about 0 / 5 V], [], [],
   [], [Shortest trigger: reset and LED], [both work], [], [],

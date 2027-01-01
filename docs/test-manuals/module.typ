@@ -191,7 +191,7 @@ prototype still has that one, so flash it again.]
 #grid(columns: (1fr, 82mm), gutter: 6mm,
   [
     + 1 ms/div, 2 V/div on both channels. Read Frequency and Peak Peak on CH1, then on CH2.
-    #expect[about *262 Hz* (230 to 300), and the height slowly changes between about 2.7 and 5 Vpp. With WIDTH down,
+    #expect[about *262 Hz* (200 to 300), and the height slowly changes between about 2.7 and 5 Vpp. With WIDTH down,
     *both channels show the same picture*.]
     Only one channel works: check that jack and socket pin B2 (left) or B1 (right).
   ],
@@ -200,7 +200,7 @@ prototype still has that one, so flash it again.]
 
 == Test 2: PITCH and FINE
 + DETUNE and MIX fully down, FINE in the middle. Turn PITCH from end to end and read Frequency at both ends.
-#expect[about *32.7 Hz* and *2093 Hz*, without jumps.]
+#expect[about *32.7 Hz* and *2093 Hz*, without jumps. Both ends up to 3 semitones lower or higher is normal: the inputs are not calibrated.]
 2. Set PITCH to about 262 Hz. Turn FINE fully left, then fully right.
 #expect[one semitone down and one up: from 262 Hz to about *247* and *277 Hz*. FINE in the middle gives the pitch of PITCH alone.]
 
@@ -275,9 +275,9 @@ them for calibration, which it does not have yet.]
   [Test], [Reading], [Expected], [Measured], [OK?],
   [Power], [A1 / A5 without Patch SM], [-12 V / +12 V], [], [],
   [Flash], [LED after RESET], [steady soft glow], [], [],
-  [1 First tone], [Frequency, knobs at noon], [262 Hz (230 to 300)], [], [],
+  [1 First tone], [Frequency, knobs at noon], [262 Hz (200 to 300)], [], [],
   [], [OUT L and OUT R, WIDTH down], [the same], [], [],
-  [2 Pitch], [PITCH fully down / up], [32.7 / 2093 Hz], [], [],
+  [2 Pitch], [PITCH fully down / up], [32.7 / 2093 Hz, ±3 semitones], [], [],
   [], [FINE left / right, from 262 Hz], [247 / 277 Hz], [], [],
   [3 Knobs], [DETUNE, MIX, TONE, toggle], [all work, clockwise], [], [],
   [4 Stereo], [WIDTH up: channels], [different, same level], [], [],
