@@ -111,8 +111,26 @@ The pots are 10 mm high, the jacks 9 mm, the toggle 8.6 mm. The panel is 2 mm th
 7. Solder everything from the back. Plug in the Patch SM last.
 
 Soldering the jacks flat first would bend the board when their nuts are tightened. The jack pins
-come about 0.9 mm through the board, in the worst case 0.3 mm. Try a jack, a pot and the panel
+come about 0.9 mm through the board. With all tolerances against you they end flush with it: then
+fill the holes with solder. Try a jack, a pot and the panel
 together before ordering boards.
+
+The metal cases of TONE and WIDTH stand about 0.9 mm from solder joints of the Patch SM sockets. In
+step 2, keep the joints of the socket nearest to them low and cut the pins short. A strip of Kapton
+tape on the case is a cheap extra.
+
+Check before the first power-up, with the Patch SM unplugged, WIDTH in the middle and a multimeter:
+
+- Socket pin C7 to GND: a few kilohm. Zero means C7 touches the case of a trimmer.
+- Socket pin C1 to GND: not zero.
+- +12 V, -12 V, 5 V (A6) and 3V3 (A10) to GND: no short.
+- PITCH, DETUNE, MIX and FINE: turned clockwise, the resistance between pins 1 and 2 goes up. If it
+  goes down, that knob works backwards, which is a small firmware change.
+
+## Firmware for this board
+
+Flash `build-board/uebersaw.bin`, made with `mise run build-board`. The file in `build/` is for the
+patch.Init(): on this board most knobs would do nothing with it.
 
 ## Known limits
 

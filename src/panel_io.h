@@ -32,10 +32,17 @@ private:
     bool     armed_ = false;
 };
 
+/// WIDTH knob with a small dead zone at both ends. Its CV input is uncalibrated
+/// and can read about 3% off, which would leave fully down not quite mono.
+static inline float WidthFromKnob(float knob) {
+    return fclamp((knob - 0.03f) / 0.94f, 0.0f, 1.0f);
+}
+
 /// Status LED drive on CV_OUT_2: bright with a gate, otherwise a steady soft glow
 /// that shows the firmware is running. The voltage goes through 100 ohm on the
-/// Patch SM. 2.1 V suits the green or red LED in the BOM (about 2 V); a blue or
-/// white one needs about 2.8 V to glow. Not pulsed: the LED track runs near V/OCT.
+/// Patch SM. 2.3 V suits the green LED in the BOM (Tayda A-262, 2.3-2.5 V at
+/// 20 mA); a blue or white one needs about 2.8 V to glow. Not pulsed: the LED
+/// track runs near V/OCT.
 static inline float StatusLedVolts(bool gate) {
-    return gate ? 3.5f : 2.1f;
+    return gate ? 3.5f : 2.3f;
 }

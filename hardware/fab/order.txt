@@ -1,0 +1,17 @@
+JLCPCB order settings for the UBERSAW control board, rev 0.4
+
+File:             UBERSAW-control-jlcpcb.zip (made with: mise run fab)
+Base material:    FR-4
+Layers:           2
+Dimensions:       59.6 x 109 mm
+Quantity:         5
+Thickness:        1.6 mm  (the faceplate is 2.0 mm: do not mix them up)
+Colour:           any
+Silkscreen:       white
+Surface finish:   HASL, lead free if you like
+Copper weight:    1 oz
+Mark on PCB:      any, this board is hidden
+Assembly:         no
+
+After uploading, check in the preview: 59.6 x 109 mm, two layers, and the text
+"INSTALL ON THIS SIDE" readable on the bottom.

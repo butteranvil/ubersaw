@@ -70,6 +70,9 @@ make
 make program-dfu
 ```
 
+That is the patch.Init() version. For our own control board, run `mise run build-board` and load
+`build-board/uebersaw.bin` with the [web programmer](https://flash.daisy.audio) in Chrome.
+
 ### Prerequisites
 
 - `arm-none-eabi-gcc` **v10.3-2021.10** — [download](https://developer.arm.com/downloads/-/gnu-rm/10-3-2021-10)

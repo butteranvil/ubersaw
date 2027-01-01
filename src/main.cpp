@@ -182,7 +182,7 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
     // Pitch: knob sets base, CV adds V/Oct
 #ifdef UBERSAW_BOARD
     float freq = TunedFreq(cv_pitch, knob_pitch, knob_fine);
-    supersaw.SetSpread(fclamp(knob_width, 0.0f, 1.0f));
+    supersaw.SetSpread(WidthFromKnob(knob_width));
 #else
     float freq = VoctToFreq(cv_pitch, knob_pitch);
 #endif

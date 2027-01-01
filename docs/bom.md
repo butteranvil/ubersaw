@@ -6,7 +6,7 @@ For one module, 12 HP. References as in `hardware/ubersaw-control.kicad_sch`.
 
 | Count | Part | File | Order |
 |---|---|---|---|
-| 1 | Control board, 59.6 x 109 mm | `hardware/ubersaw-control.kicad_pcb` | [JLCPCB](https://cart.jlcpcb.com/quote) |
+| 1 | Control board, 59.6 x 109 mm | `hardware/fab/UBERSAW-control-jlcpcb.zip`, settings in `hardware/fab/order.txt` | [JLCPCB](https://cart.jlcpcb.com/quote) |
 | 1 | Panel, 60.6 x 128.5 mm | `panel/build/UBERSAW-jlcpcb.zip` | [JLCPCB](https://cart.jlcpcb.com/quote) |
 
 ## Electronics

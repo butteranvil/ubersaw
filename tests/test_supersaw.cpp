@@ -2475,10 +2475,19 @@ TEST_CASE("Reference: authentic engine is bit-exact with the 39C3 slide") {
 // Own control board: FINE knob, status LED, stereo restart
 // ============================================================================
 
+TEST_CASE("WidthFromKnob: reaches exact mono and full width despite offsets") {
+    // CV inputs are uncalibrated: a knob at its end can read about 3% off.
+    CHECK(WidthFromKnob(0.03f) == 0.0f);
+    CHECK(WidthFromKnob(-0.03f) == 0.0f);
+    CHECK(WidthFromKnob(0.97f) == doctest::Approx(1.0f));
+    CHECK(WidthFromKnob(1.03f) == 1.0f);
+    CHECK(WidthFromKnob(0.5f) == doctest::Approx(0.5f));
+}
+
 TEST_CASE("StatusLedVolts: steady glow when idle, bright with a gate") {
     // Steady levels, no pulsing: the LED track runs near the pitch input.
-    CHECK(StatusLedVolts(false) > 1.9f);
-    CHECK(StatusLedVolts(false) < 2.3f);
+    // The green LED in the BOM drops 2.3-2.5 V at 20 mA, about 2 V at 1 mA.
+    CHECK(StatusLedVolts(false) == doctest::Approx(2.3f));
     CHECK(StatusLedVolts(true) == doctest::Approx(3.5f));
 }
 
