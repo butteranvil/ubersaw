@@ -121,6 +121,8 @@ The metal cases of TONE and WIDTH stand about 0.9 mm from solder joints of the P
 step 2, keep the joints of the socket nearest to them low and cut the pins short. A strip of Kapton
 tape on the case is a cheap extra.
 
+The [test manual](../../test-manuals/module.pdf) has the full test with pictures and a results sheet.
+
 Check before the first power-up, with the Patch SM unplugged, WIDTH in the middle and a multimeter:
 
 - Socket pin C7 to GND: a few kilohm. Zero means C7 touches the case of a trimmer.

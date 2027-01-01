@@ -2,8 +2,10 @@
 
 Do these in order. Stop at the first step that fails: later steps depend on it.
 
-With a scope, use the illustrated [RTC1002 test manual](rtc1002-test-manual.pdf): it has the hookup,
-the expected signals and a results sheet.
+This is the short version. With a scope, use the illustrated
+[prototype test manual](test-manuals/prototype.pdf): it goes deeper, and has the hookup, the expected
+signals and a results sheet. The finished module with its own board and panel has a
+[separate manual](test-manuals/module.pdf).
 
 On the panel, `CV_1` to `CV_4` are the knobs (PITCH, DETUNE, MIX, TONE). The CV jacks are `CV_5`
 (1V/Oct), `CV_6` (detune), `CV_7` (mix) and `CV_8` (tone).
@@ -70,5 +72,8 @@ scale error, which would need per-unit calibration (not implemented).
 ## 5. CPU load
 
 Build the test firmware with `mise run build-scope`, flash `build-scope/uebersaw.bin`, and follow test
-8 in the [manual](rtc1002-test-manual.pdf) or [scope-debug.md](scope-debug.md). Check float mode too:
-it calls `powf` for every oscillator on every sample.
+12 in the [manual](test-manuals/prototype.pdf) or [scope-debug.md](scope-debug.md). Check float mode
+too: it calls `powf` for every oscillator on every sample.
+
+The finished module runs heavier stereo code. Measure that on the patch.Init() too, before ordering
+boards: `mise run build-scope-board`, then test 13 in the manual.

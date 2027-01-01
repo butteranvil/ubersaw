@@ -1,7 +1,7 @@
-// Simulated signals for docs/rtc1002-test-manual.typ, from the real engine in src/.
+// Simulated signals for the manuals in docs/test-manuals, from the real engine in src/.
 // From the repo root:
-//   clang++ -std=c++14 -O2 -Isrc docs/rtc1002-test-manual-figures/generate.cpp
-//     src/supersaw.cpp -o /tmp/figures && /tmp/figures docs/rtc1002-test-manual-figures
+//   clang++ -std=c++14 -O2 -Isrc docs/test-manuals/figures/generate.cpp
+//     src/supersaw.cpp -o /tmp/figures && /tmp/figures docs/test-manuals/figures
 #include <algorithm>
 #include <cmath>
 #include <complex>
@@ -32,6 +32,19 @@ static void waveform(const std::string& path, SuperSaw s) {
     fclose(f);
 }
 
+// Finished module: OUT L and OUT R with WIDTH fully up, as time,left,right.
+static void stereo(const std::string& path, SuperSaw s) {
+    float l, r;
+    s.SetSpread(1.0f);
+    for (int i = 0; i < 96000; i++) s.ProcessStereo(l, r);
+    FILE* f = fopen(path.c_str(), "w");
+    for (int i = 0; i < 1152; i++) {
+        s.ProcessStereo(l, r);
+        fprintf(f, "%.4f,%.4f,%.4f\n", i / 96.0, l, r);
+    }
+    fclose(f);
+}
+
 static void spectrum(const std::string& path, SuperSaw s, double lo, double hi) {
     const int n = 96000 * 4;
     std::vector<double> x(n);
@@ -57,5 +70,6 @@ int main(int argc, char** argv) {
     std::string dir = argc > 1 ? argv[1] : ".";
     waveform(dir + "/noon.csv", settled(0.5f, 0.5f, 0.5f));
     waveform(dir + "/saw.csv", settled(0.0f, 0.0f, 0.0f));
+    stereo(dir + "/stereo.csv", settled(0.5f, 0.5f, 0.5f));
     spectrum(dir + "/spectrum.csv", settled(1.0f, 1.0f, 0.5f), 240, 284);
 }

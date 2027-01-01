@@ -12,7 +12,11 @@ mise run build-scope
 This writes `build-scope/uebersaw.bin`. The normal firmware in `build/` is not touched. Flash it from
 <https://flash.daisy.audio> in Chrome, and flash `build/uebersaw.bin` again when you are done.
 
-For step-by-step scope settings and pictures, see the [RTC1002 test manual](rtc1002-test-manual.pdf).
+`mise run build-scope-board` does the same with the firmware of our own control board, in stereo. Run
+it on a patch.Init() to measure the CPU load only: the knobs and jacks do not match there.
+
+For step-by-step scope settings and pictures, see the
+[prototype test manual](test-manuals/prototype.pdf).
 
 ## Controls in Scope Debug Mode
 
