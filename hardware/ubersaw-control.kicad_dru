@@ -1,7 +1,9 @@
 (version 1)
-# JLCPCB limits for a 2 layer, 1 oz board, read on 2027-01-01 from
-# https://jlcpcb.com/capabilities/pcb-capabilities
-# Where JLCPCB gives an advised and an absolute value, the advised one is used.
+# Rules for this board: 2 layers, 1 oz, made by JLCPCB.
+# Silkscreen and copper ring are JLCPCB's own limits. The values came from design reviews and were
+# compared on 2027-01-01 with https://jlcpcb.com/capabilities/pcb-capabilities
+# The other rules are stricter than JLCPCB needs, by choice: edge 0.2, copper 0.1, hole to hole 0.45
+# and tracks 0.1 mm would do.
 
 (rule "Silkscreen to solder mask opening: 0.15 mm"
   (severity error)
