@@ -23,6 +23,7 @@
 //   LED            — Gate activity indicator
 // ============================================================================
 
+#include <atomic>
 #include "daisy_patch_sm.h"
 #include "daisysp.h"
 #include "supersaw.h"
@@ -43,7 +44,7 @@ GateOutput   gate_logic;
 // State tracking
 bool prev_gate = false;
 bool prev_button = false;
-volatile bool gate_seen = false;  // set in the callback, so the LED misses no trigger
+std::atomic<bool> gate_seen{false};  // set in the callback, so the LED misses no trigger
 GateHold gate_hold;
 
 #ifdef SCOPE_DEBUG
@@ -280,8 +281,7 @@ int main(void) {
         led_counter++;
 #else
         // LED indicates gate activity
-        bool seen = gate_seen;
-        gate_seen = false;
+        bool seen = gate_seen.exchange(false);  // read and clear in one step
         uint32_t now = System::GetNow();
         bool gate_led = gate_hold.Process(seen, now);
 #ifdef UBERSAW_BOARD

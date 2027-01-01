@@ -20,7 +20,7 @@ For one module, 12 HP. References as in `hardware/ubersaw-control.kicad_sch`.
 | 7 | J1-J7 | Jack 3.5 mm, mono | PJ398SM (WQP518MA) | Group_Thonkiconn | [Thonk](https://www.thonk.co.uk/shop/thonkiconn/) |
 | 1 | J8 | Box header 2x5, 2.54 mm | BHD10PHZT | A-2939 | [Tayda](https://www.taydaelectronics.com/10-pin-box-header-connector-2-54mm.html) |
 | 1 | SW1 | Toggle SPDT on-on | Dailywell 2MS1T1B1M2QES | A-6087 | [Tayda](https://www.taydaelectronics.com/sub-mini-toggle-switch-2m-series-spdt-on-on-pcb-pins.html) |
-| 4 | C1-C4 | Ceramic capacitor 100 nF, 5 mm pin spacing | any | - | any shop |
+| 4 | C1-C4 | Ceramic capacitor 100 nF, 5 mm pin spacing, at most 6 mm wide, 3 mm thick and 8 mm high | any | - | any shop |
 | 1 | D1 | LED 3 mm, green | - | A-262 | [Tayda](https://www.taydaelectronics.com/led-3mm-green.html) |
 
 (1) Height not yet checked against a real Patch SM, whose pins are 9.3 mm in its data sheet.

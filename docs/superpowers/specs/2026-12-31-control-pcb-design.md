@@ -124,8 +124,10 @@ Check before the first power-up, with the Patch SM unplugged, WIDTH in the middl
 - Socket pin C7 to GND: a few kilohm. Zero means C7 touches the case of a trimmer.
 - Socket pin C1 to GND: not zero.
 - +12 V, -12 V, 5 V (A6) and 3V3 (A10) to GND: no short.
-- PITCH, DETUNE, MIX and FINE: turned clockwise, the resistance between pins 1 and 2 goes up. If it
-  goes down, that knob works backwards, which is a small firmware change.
+- PITCH (A2), DETUNE (A3), MIX (D9) and FINE (C6): turned fully left, the socket pin to GND reads
+  almost zero; turned fully right, it reads 2 to 5 kilohm. The other way round means the knob works
+  backwards, which is a small firmware change. Use only the end stops: the pots share their supply,
+  so the readings in between do not rise evenly.
 
 ## Firmware for this board
 
