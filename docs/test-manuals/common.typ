@@ -36,6 +36,13 @@
 #let note(title, body) = block(width: 100%, fill: pale, stroke: (left: 2pt + gold), inset: 7pt, breakable: false)[*#title* #body]
 #let expect(body) = block(above: 0.7em, below: 0.9em, breakable: false)[#text(fill: ch2, weight: "bold")[Expect:] #body]
 
+// Option for both manuals: a patch cable straight into the scope.
+#let wiretap(out1, out2) = note[No probes needed with jack to BNC adapters][(such as the
+#link("https://www.threetom.com/product/wiretap-v002-eurorack-to-test-equipment-adapter/")[WireTap]). Put one on each BNC
+input and patch #out1 to CH1 and #out2 to CH2. Set PROBE to *x1* instead of x10, and skip the probe switch, PROBE ADJUST and ground clips.
+Check each adapter once with a multimeter: tip to BNC center and sleeve to BNC ring, both close to 0 Ω. A second jack on the
+adapter can feed your mixer, so you can listen too. Never plug a second output into it.]
+
 // Plot of a CSV with time and signal, drawn as a scope screen. `more` adds traces: (column, color, shift).
 #let screen(file, x: (0, 12), y: (-1, 1), xdiv: 12, ydiv: 8, w: 82mm, h: 38mm, color: ch1, xlab: none, labels: (), more: ()) = {
   let rows = csv(file).map(r => r.map(float))

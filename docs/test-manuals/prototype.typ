@@ -20,7 +20,7 @@
   [
     *You need*
     - patch.Init() in a powered case, and a USB data cable
-    - RTC1002 with two passive probes
+    - RTC1002 with two passive probes, or jack to BNC adapters
     - Three patch cables and small clip leads
     - A steady voltage source for 0 to 4 V (keyboard, sequencer or precision adder), and an LFO
     - Three firmware files, from the repo folder:
@@ -48,6 +48,8 @@
 + Press #key[SETUP], then PROBE ADJUST, and follow the wizard. Turn the probe's trimmer until the
   square wave has flat tops.
 
+#wiretap([OUT_L], [gate_out_1])
+
 == Flash the normal firmware
 + Connect USB. Hold BOOT, press and release RESET, then release BOOT.
 + Open #link("https://flash.daisy.audio")[flash.daisy.audio] in Chrome, connect, choose
@@ -55,6 +57,7 @@
 #note[Always flash a fresh build.][Files made before 1 January 2027 are wrong: first the knobs and CV jacks were swapped,
 then 1V/Oct was scaled wrongly.]
 
+#pagebreak()
 = 2. Hook it up
 
 #let u = 0.0875mm // one pixel of the databrief picture
@@ -76,7 +79,7 @@ then 1V/Oct was scaled wrongly.]
 #let wire(c, dash: none, ..pts) = place(curve(stroke: (paint: c, thickness: 1.3pt, dash: dash, join: "round"), curve.move(pts.pos().first()), ..pts.pos().slice(1).map(p => curve.line(p))))
 #let P(x, y) = ((x - 30) * u, (y - 8) * u)
 
-#align(center, scale(74%, reflow: true, box(width: 176mm, height: panel-h + 1mm)[#set align(left)
+#align(center, scale(100%, reflow: true, box(width: 176mm, height: panel-h + 1mm)[#set align(left)
   #place(rect(width: panel-w, height: panel-h, fill: black, radius: 1pt))
   #at(30, 30, box(width: panel-w, align(center, text(9pt, fill: white, font: "Menlo")[patch.Init()])))
   #at(270, 190, circle(radius: 25 * u, fill: rgb("#ff5a1f")))
@@ -332,7 +335,7 @@ knobs do the wrong things, or nothing. Only the pulse width counts.]
 #table(columns: (1fr, 1.7fr),
   [You see], [Try],
   [No signal at all], [Press RESET. Check the case power, the cable in OUT_L and the ground clip. Flash again.],
-  [Voltages 10 times too high or low], [Probe switch and the PROBE setting differ. Set both to 10:1 and x10.],
+  [Voltages 10 times too high or low], [The PROBE setting is wrong: x10 with a probe on 10:1, x1 with a jack to BNC adapter.],
   [Pitch about 185 Hz at noon], [Old firmware with swapped knobs and jacks.],
   [The picture runs or jumps], [Set the trigger level in the middle. With detuned saws, use #key[SINGLE].],
   [Hum or a thick, fuzzy line], [Check both ground clips. Unplug USB while measuring audio.],

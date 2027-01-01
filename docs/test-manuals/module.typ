@@ -172,6 +172,8 @@ prototype still has that one, so flash it again.]
     + The same from *OUT R* with probe 2.
     + Leave the other jacks empty. All knobs to noon, WIDTH fully down, toggle up.
 
+    #wiretap([OUT L], [OUT R])
+
     *Toggle:* up is authentic, down is float.
 
     *Safety:* turn your speakers down. Ground clips go only on a jack's sleeve: the scope's grounds are joined to mains earth.
