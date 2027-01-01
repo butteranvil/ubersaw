@@ -103,10 +103,12 @@ The pots are 10 mm high, the jacks 9 mm, the toggle 8.6 mm. The panel is 2 mm th
 1. Capacitors C1 to C4, on the front.
 2. The four sockets and the power header, on the back. Their joints are on the front, where the
    panel covers them later. Plug the sockets on the Patch SM to line them up, then take it off again.
-3. Screw the second nut of the toggle all the way down its thread: it fills the gap behind the panel.
+3. Screw the second nut onto the thread of the toggle. It goes behind the panel and cannot be added
+   later.
 4. Put the pots, jacks, toggle and LED loosely in the board and mount the panel. Tighten the nuts of
    the pots and jacks by hand. The jacks then stand 1 mm off the board.
-5. Keep the toggle flat on the board. Tighten its front nut against the one behind the panel.
+5. Hold the toggle flat on the board, turn the nut behind the panel until it just touches the panel,
+   then tighten the front nut.
 6. Hold TONE and WIDTH flat and straight: they have no nut.
 7. Solder everything from the back. Plug in the Patch SM last.
 
@@ -138,6 +140,7 @@ patch.Init(): on this board most knobs would do nothing with it.
 
 - The CV jacks follow up to about 150 Hz. They are not meant for audio-rate modulation.
 - A gate restarts the phases at once, as on the JP-8000. Without a VCA that can click.
+- Flipping the toggle while playing can click: the two modes do not run in step.
 - Protection against wrong voltages is that of the Patch SM, as on the patch.Init(). Do not patch
   -12 V into GATE, and do not connect two outputs to each other.
 
@@ -151,7 +154,8 @@ module and add a correction in the firmware if needed.
 1. Measure one real pot and jack against the drawings: body, legs, pins, shoulder height.
 2. Paper print: pot pins and side lugs match the holes, which follow the
    [maker's drawing](https://www.taydaelectronics.com/datasheets/files/A-5622.pdf).
-3. KiCad ERC and DRC without errors.
+3. `mise run check-hardware` without errors. It uses the limits of JLCPCB from
+   `hardware/ubersaw-control.kicad_dru`.
 4. Solder pins of the front parts against the power connector and headers on the back.
 5. Print the board 1:1 on paper and place real parts on it, with the Patch SM behind it.
 

@@ -39,6 +39,8 @@ For one module, 12 HP. References as in `hardware/ubersaw-control.kicad_sch`.
 
 | Count | Part | Shop number | Order |
 |---|---|---|---|
+| 4 | Nut M7 x 0.75 with washer, for PITCH, FINE, DETUNE and MIX | comes with the pot, check | - |
+| 2 | Nut 10-48 with lock washer, for the toggle | comes with the toggle, check | - |
 | 7 | Nut for the jacks, bag of 50 | Group_Thonkiconn | [Thonk](https://www.thonk.co.uk/shop/thonkiconn/) |
 | 4 | Screw M3 x 6 mm, bag of 100 | Group_Case_Screws_x50 | [Thonk](https://www.thonk.co.uk/shop/rack-screws/) |
 | 1 | Power cable, 10 to 16 pins | Group_Euro_PowerCable | [Thonk](https://www.thonk.co.uk/shop/eurorack-power-cables/) |

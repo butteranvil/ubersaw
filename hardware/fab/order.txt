@@ -1,4 +1,4 @@
-JLCPCB order settings for the UBERSAW control board, rev 0.4
+JLCPCB order settings for the UBERSAW control board, rev 0.5
 
 File:             UBERSAW-control-jlcpcb.zip (made with: mise run fab)
 Base material:    FR-4

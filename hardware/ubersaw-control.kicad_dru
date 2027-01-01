@@ -1,0 +1,39 @@
+(version 1)
+# JLCPCB limits for a 2 layer, 1 oz board, read on 2027-01-01 from
+# https://jlcpcb.com/capabilities/pcb-capabilities
+# Where JLCPCB gives an advised and an absolute value, the advised one is used.
+
+(rule "Silkscreen to solder mask opening: 0.15 mm"
+  (severity error)
+  (condition "A.Type == 'Pad' || B.Type == 'Pad'")
+  (constraint silk_clearance (min 0.15mm)))
+
+(rule "Copper ring around plated holes: 0.25 mm"
+  (severity error)
+  (constraint annular_width (min 0.25mm)))
+
+(rule "Copper to routed board edge: 0.3 mm"
+  (severity error)
+  (constraint edge_clearance (min 0.3mm)))
+
+(rule "Copper to copper: 0.2 mm"
+  (severity error)
+  (constraint clearance (min 0.2mm)))
+
+(rule "Hole to hole: 0.5 mm"
+  (severity error)
+  (constraint hole_to_hole (min 0.5mm)))
+
+(rule "Tracks: 0.3 mm, supplies 0.6 mm"
+  (severity error)
+  (constraint track_width (min 0.3mm)))
+(rule "Supply tracks"
+  (severity error)
+  (condition "A.NetName == '+12V' || A.NetName == '-12V' || A.NetName == '+5V' || A.NetName == '+3V3' || A.NetName == 'GND'")
+  (constraint track_width (min 0.6mm)))
+
+# Every ground pin is soldered by hand and joins copper on both sides, so one
+# spoke per side is enough. No pad is tied solid into the copper.
+(rule "Thermal spokes"
+  (severity error)
+  (constraint min_resolved_spokes 1))

@@ -29,3 +29,7 @@ with KiCad's colours. `design.png` shows the real knobs; `rackface` does not mak
   longer meet the knobs.
 
 Before ordering, print `build/print.pdf` at 100 % and lay the real parts on it.
+
+**Before uploading:** JLCPCB stopped printing order numbers in May 2026 and asks not to put
+`JLCJLCJLCJLC` on the board. `rackface` 0.6.0 still adds that text to the back and to `order.txt`.
+Delete it from `build/UBERSAW.kicad_pcb` after every export and make the Gerber files again.
