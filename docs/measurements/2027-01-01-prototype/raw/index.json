@@ -1,0 +1,237 @@
+[
+ {
+  "file": "02-saw-244hz.csv",
+  "what": "Test 2: PITCH near noon, one saw",
+  "time": "2027-01-01 17:31"
+ },
+ {
+  "file": "04-cv5-pitch-lfo.u8.gz",
+  "what": "Test 4: LFO into CV_5",
+  "time": "2027-01-01 17:35",
+  "samples": 1047025,
+  "seconds_per_sample": 5.730000458442214e-06,
+  "volts_per_step": 0.04,
+  "volts_at_zero": -5.08
+ },
+ {
+  "file": "04-cv6-detune-lfo.u8.gz",
+  "what": "Test 4: LFO into CV_6",
+  "time": "2027-01-01 17:36",
+  "samples": 1047025,
+  "seconds_per_sample": 5.730000458442214e-06,
+  "volts_per_step": 0.04,
+  "volts_at_zero": -5.08
+ },
+ {
+  "file": "04-cv7-mix-lfo.u8.gz",
+  "what": "Test 4: LFO into CV_7",
+  "time": "2027-01-01 17:37",
+  "samples": 1047025,
+  "seconds_per_sample": 5.730000458442214e-06,
+  "volts_per_step": 0.04,
+  "volts_at_zero": -5.08
+ },
+ {
+  "file": "04-cv8-tone-lfo.u8.gz",
+  "what": "Test 4: LFO into CV_8, MIX down",
+  "time": "2027-01-01 17:39",
+  "samples": 1047025,
+  "seconds_per_sample": 5.730000458442214e-06,
+  "volts_per_step": 0.04,
+  "volts_at_zero": -5.08
+ },
+ {
+  "file": "05-voct-0v.u8.gz",
+  "what": "Test 5: 0 V into CV_5, one saw",
+  "time": "2027-01-01 18:18",
+  "samples": 1043478,
+  "seconds_per_sample": 1.1500000479167246e-06,
+  "volts_per_step": 0.04,
+  "volts_at_zero": -5.08
+ },
+ {
+  "file": "05-voct-1v.u8.gz",
+  "what": "Test 5: 1 V into CV_5, one saw",
+  "time": "2027-01-01 18:18",
+  "samples": 1043478,
+  "seconds_per_sample": 1.1500000479167246e-06,
+  "volts_per_step": 0.04,
+  "volts_at_zero": -5.08
+ },
+ {
+  "file": "05-voct-2v.u8.gz",
+  "what": "Test 5: 2 V into CV_5, one saw",
+  "time": "2027-01-01 18:19",
+  "samples": 1043478,
+  "seconds_per_sample": 1.1500000479167246e-06,
+  "volts_per_step": 0.04,
+  "volts_at_zero": -5.08
+ },
+ {
+  "file": "05-voct-3v.u8.gz",
+  "what": "Test 5: 3 V into CV_5, one saw",
+  "time": "2027-01-01 18:20",
+  "samples": 1043478,
+  "seconds_per_sample": 1.1500000479167246e-06,
+  "volts_per_step": 0.04,
+  "volts_at_zero": -5.08
+ },
+ {
+  "file": "05-voct-4v.u8.gz",
+  "what": "Test 5: 4 V into CV_5, one saw",
+  "time": "2027-01-01 18:21",
+  "samples": 1043478,
+  "seconds_per_sample": 1.1500000479167246e-06,
+  "volts_per_step": 0.04,
+  "volts_at_zero": -5.08
+ },
+ {
+  "file": "06-seven-saws.u8.gz",
+  "what": "Test 6: CV_2 and CV_3 fully up",
+  "time": "2027-01-01 20:44",
+  "samples": 1047025,
+  "seconds_per_sample": 5.730000458442214e-06,
+  "volts_per_step": 0.08,
+  "volts_at_zero": -10.16
+ },
+ {
+  "file": "07-gate-audio.u8.gz",
+  "what": "Test 7: gate, OUT_L",
+  "time": "2027-01-01 20:49",
+  "samples": 1047025,
+  "seconds_per_sample": 5.730000458442214e-06,
+  "volts_per_step": 0.08,
+  "volts_at_zero": -10.16
+ },
+ {
+  "file": "07-gate-out.u8.gz",
+  "what": "Test 7: gate, gate_out_1, same moment",
+  "time": "2027-01-01 20:49",
+  "samples": 1047025,
+  "seconds_per_sample": 5.730000458442214e-06,
+  "volts_per_step": 0.08,
+  "volts_at_zero": -8.2
+ },
+ {
+  "file": "07-trigger-audio.u8.gz",
+  "what": "Test 7: 4.7 ms triggers, OUT_L",
+  "time": "2027-01-01 20:52",
+  "samples": 1047900,
+  "seconds_per_sample": 2.2900002767442284e-06,
+  "volts_per_step": 0.08,
+  "volts_at_zero": -10.16
+ },
+ {
+  "file": "07-trigger-out.u8.gz",
+  "what": "Test 7: 4.7 ms triggers, gate_out_1, same moment",
+  "time": "2027-01-01 20:52",
+  "samples": 1047900,
+  "seconds_per_sample": 2.2900002767442284e-06,
+  "volts_per_step": 0.08,
+  "volts_at_zero": -8.2
+ },
+ {
+  "file": "08-detune-zero.u8.gz",
+  "what": "Test 8: CV_2 down, CV_3 up",
+  "time": "2027-01-01 20:53",
+  "samples": 1047025,
+  "seconds_per_sample": 5.730000458442214e-06,
+  "volts_per_step": 0.08,
+  "volts_at_zero": -10.16
+ },
+ {
+  "file": "09-switch-up.u8.gz",
+  "what": "Test 9: one saw, switch up",
+  "time": "2027-01-01 20:57",
+  "samples": 1043478,
+  "seconds_per_sample": 1.1500000479167246e-06,
+  "volts_per_step": 0.04,
+  "volts_at_zero": -5.2
+ },
+ {
+  "file": "09-switch-down.u8.gz",
+  "what": "Test 9: one saw, switch down",
+  "time": "2027-01-01 20:58",
+  "samples": 1043478,
+  "seconds_per_sample": 1.1500000479167246e-06,
+  "volts_per_step": 0.04,
+  "volts_at_zero": -5.2
+ },
+ {
+  "file": "10-frequency-one-minute.txt",
+  "what": "Test 10: scope frequency readings, two per second",
+  "time": "2027-01-01 20:59"
+ },
+ {
+  "file": "10-after-restarts.u8.gz",
+  "what": "Test 10: after 5 restarts",
+  "time": "2027-01-01 21:01",
+  "samples": 1043478,
+  "seconds_per_sample": 1.1500000479167246e-06,
+  "volts_per_step": 0.04,
+  "volts_at_zero": -5.2
+ },
+ {
+  "file": "11-clock-440hz.u8.gz",
+  "what": "Test 11: scope firmware, signal 1",
+  "time": "2027-01-01 21:07",
+  "samples": 1043478,
+  "seconds_per_sample": 1.1500000479167246e-06,
+  "volts_per_step": 0.04,
+  "volts_at_zero": -5.1
+ },
+ {
+  "file": "12-cpu-signal1-switch-down.u8.gz",
+  "what": "Test 12: gate_out_1",
+  "time": "2027-01-01 21:08",
+  "samples": 800010,
+  "seconds_per_sample": 3e-08,
+  "volts_per_step": 0.08,
+  "volts_at_zero": -6.2
+ },
+ {
+  "file": "12-cpu-signal0-switch-up.u8.gz",
+  "what": "Test 12: gate_out_1",
+  "time": "2027-01-01 21:09",
+  "samples": 999936,
+  "seconds_per_sample": 6e-08,
+  "volts_per_step": 0.08,
+  "volts_at_zero": -6.2
+ },
+ {
+  "file": "12-cpu-signal0-switch-down.u8.gz",
+  "what": "Test 12: gate_out_1",
+  "time": "2027-01-01 21:11",
+  "samples": 999936,
+  "seconds_per_sample": 6e-08,
+  "volts_per_step": 0.08,
+  "volts_at_zero": -6.2
+ },
+ {
+  "file": "12-cpu-pulse-shape-switch-up.u8.gz",
+  "what": "Test 12: gate_out_1, close up",
+  "time": "2027-01-01 21:10",
+  "samples": 60000,
+  "seconds_per_sample": 9.999999999999999e-10,
+  "volts_per_step": 0.08,
+  "volts_at_zero": -6.2
+ },
+ {
+  "file": "13-cpu-module-switch-up.u8.gz",
+  "what": "Test 13: finished module firmware, gate_out_1",
+  "time": "2027-01-01 21:15",
+  "samples": 999936,
+  "seconds_per_sample": 6e-08,
+  "volts_per_step": 0.08,
+  "volts_at_zero": -6.2
+ },
+ {
+  "file": "13-cpu-module-switch-down.u8.gz",
+  "what": "Test 13: finished module firmware, gate_out_1",
+  "time": "2027-01-01 21:16",
+  "samples": 999936,
+  "seconds_per_sample": 6e-08,
+  "volts_per_step": 0.08,
+  "volts_at_zero": -6.2
+ }
+]
