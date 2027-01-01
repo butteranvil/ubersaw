@@ -20,6 +20,7 @@ build-hardware/
 hardware/*.kicad_prl
 hardware/*-backups/
 build-board/
+build-scope-board/
 
 # Faceplate: rackface makes these again; the board and the pictures are kept
 !panel/build/

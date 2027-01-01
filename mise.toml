@@ -31,6 +31,17 @@ run = ["make BUILD_DIR=build-scope clean", "make BUILD_DIR=build-scope scope-deb
 description = "Clean build for our own control board (build-board/uebersaw.bin)"
 run = ["make BUILD_DIR=build-board clean", "make BUILD_DIR=build-board ubersaw-board"]
 
+[tasks.build-scope-board]
+description = "CPU load test of the control board firmware, runs on a patch.Init() (build-scope-board/uebersaw.bin)"
+run = ["make BUILD_DIR=build-scope-board clean", "make BUILD_DIR=build-scope-board scope-board"]
+
+[tasks.manuals]
+description = "Test manuals as PDF: docs/test-manuals (needs typst)"
+run = [
+  "typst compile --root . docs/test-manuals/prototype.typ",
+  "typst compile --root . docs/test-manuals/module.typ",
+]
+
 [tasks.check-hardware]
 description = "Electrical and board rules check of the control PCB (KiCad 10)"
 run = """

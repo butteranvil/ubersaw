@@ -130,6 +130,14 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
     bool btn_trig = (btn && !prev_button);
     prev_button = btn;
 
+    // ---- Pitch: knob sets base, CV adds V/Oct ----
+#ifdef UBERSAW_BOARD
+    float freq = TunedFreq(cv_pitch, knob_pitch, knob_fine);
+    supersaw.SetSpread(WidthFromKnob(knob_width));
+#else
+    float freq = VoctToFreq(cv_pitch, knob_pitch);
+#endif
+
 #ifdef SCOPE_DEBUG
     // Button cycles test signal modes
     if (btn_trig) {
@@ -139,7 +147,6 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
     switch (scope_mode) {
     case 0:  // Normal supersaw
     {
-        float freq = VoctToFreq(cv_pitch, knob_pitch);
         supersaw.SetFreq(freq);
 
         float detune = KnobPlusCv(knob_detune, cv_detune);
@@ -163,14 +170,11 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
         supersaw.SetFilterOffset(0.25f);
         break;
     case 2:  // Single saw @ knob pitch
-    {
-        float freq = VoctToFreq(cv_pitch, knob_pitch);
         supersaw.SetFreq(freq);
         supersaw.SetDetune(0.0f);
         supersaw.SetMix(0.0f);
         supersaw.SetFilterOffset(0.25f);
         break;
-    }
     case 3:  // Full supersaw @ 440 Hz, fixed params
         supersaw.SetFreq(440.0f);
         supersaw.SetDetune(0.5f);
@@ -180,13 +184,6 @@ static void AudioCallback(AudioHandle::InputBuffer  in,
     }
 #else
     // ---- Combine knob + CV for each parameter ----
-    // Pitch: knob sets base, CV adds V/Oct
-#ifdef UBERSAW_BOARD
-    float freq = TunedFreq(cv_pitch, knob_pitch, knob_fine);
-    supersaw.SetSpread(WidthFromKnob(knob_width));
-#else
-    float freq = VoctToFreq(cv_pitch, knob_pitch);
-#endif
     supersaw.SetFreq(freq);
 
     // Detune: knob + bipolar CV offset

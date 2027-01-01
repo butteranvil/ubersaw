@@ -34,3 +34,8 @@ scope-debug: all
 .PHONY: ubersaw-board
 ubersaw-board: C_DEFS += -DUBERSAW_BOARD
 ubersaw-board: all
+
+# CPU load of the control board firmware, measured on a patch.Init()
+.PHONY: scope-board
+scope-board: C_DEFS += -DSCOPE_DEBUG -DUBERSAW_BOARD
+scope-board: all
