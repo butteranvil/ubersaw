@@ -187,8 +187,8 @@ Once flashed, ÜBERSAW is running. Here is what the controls do:
 
 The **toggle switch** selects between:
 
-- **Authentic mode** — 24-bit fixed-point arithmetic that faithfully
-  recreates the TC170C140 DSP behavior from the original JP-8000.
+- **Authentic mode** — 24-bit fixed-point arithmetic, like the
+  TC170C140 DSP of the original JP-8000.
   Slightly grittier due to integer truncation.
 - **Modern mode** — floating-point processing. Cleaner, wider dynamic
   range, same algorithm.

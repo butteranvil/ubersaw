@@ -7,4 +7,5 @@
   [KiCad libraries](https://www.kicad.org/libraries/license/), by the KiCad library contributors.
   Licence: [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), with KiCad's exception
   for designs that use it.
-- The other footprints were drawn from the makers' drawings, named in each file.
+- The other footprints were drawn from the makers' drawings, named in each file. They
+  fall under the licence of the board, [CERN-OHL-S-2.0](../LICENSE).

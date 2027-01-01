@@ -1,0 +1,84 @@
+# The holes of ../panel.toml without the drawing. Move a part there, then here too.
+name = "UBERSAW-PLAIN"
+hp = 12
+mounting = "4"
+hole_source = "dxf"
+
+[board]
+
+[[component]]
+type = "alpha-9mm"
+x = 14
+y = 107
+
+[[component]]
+type = "alpha-9mm"
+x = 37.2
+y = 97
+
+[[component]]
+type = "alpha-9mm"
+x = 22.8
+y = 68.7
+
+[[component]]
+type = "alpha-9mm"
+x = 13.4
+y = 38.4
+
+[[component]]
+type = "hole"
+x = 37.4
+y = 35.6
+diameter = 7.3
+
+[[component]]
+type = "hole"
+x = 30.2
+y = 18.3
+diameter = 7.3
+
+[[component]]
+type = "thonkiconn"
+x = 53.3
+y = 110
+
+[[component]]
+type = "thonkiconn"
+x = 53.3
+y = 84
+
+[[component]]
+type = "thonkiconn"
+x = 53.3
+y = 70
+
+[[component]]
+type = "thonkiconn"
+x = 53.3
+y = 56
+
+[[component]]
+type = "thonkiconn"
+x = 53.3
+y = 42
+
+[[component]]
+type = "thonkiconn"
+x = 53.3
+y = 28
+
+[[component]]
+type = "thonkiconn"
+x = 53.3
+y = 15
+
+[[component]]
+type = "toggle-submini"
+x = 12
+y = 16
+
+[[component]]
+type = "led-3mm"
+x = 53.3
+y = 97

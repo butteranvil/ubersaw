@@ -1,0 +1,13 @@
+JLCPCB order settings for UBERSAW-PLAIN (12 HP)
+
+Base material:    FR-4
+Layers:           2
+Dimensions:       60.6 x 128.5 mm
+Quantity:         5
+Thickness:        2.0 mm
+Colour:           black
+Silkscreen:       white
+Surface finish:   ENIG (gold)
+Mark on PCB:      none, if JLCPCB offers that
+
+Check the live quote: 2.0 mm with ENIG may cost clearly more than 1.6 mm.

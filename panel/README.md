@@ -7,6 +7,16 @@ are pulled apart round DETUNE and meet again in MIX.
 
 Parts and knobs are in the [BOM](../docs/bom.md).
 
+## Licence, and the plain panel
+
+This drawing and the Butter Anvil name and logo are ours: [all rights reserved](LICENSE). To build
+your own module, use the plain panel in [`plain/`](plain). It has the same holes and no drawing, and
+it is open hardware ([CERN-OHL-S-2.0](../hardware/LICENSE)). `plain/UBERSAW-PLAIN-jlcpcb.zip` is
+ready to order, with the settings in `plain/order.txt`.
+
+If a part moves, change `plain/panel.toml` too. After a new `rackface -C panel/plain export`, take
+the text `JLCJLCJLCJLC` off the board as described below, and copy the results from `plain/build/`.
+
 ## Making the files
 
 You need `rackface` 0.6.0 or newer, for the artwork on the back, and KiCad 10.
