@@ -12,8 +12,6 @@ mise run build-scope
 This writes `build-scope/uebersaw.bin`. The normal firmware in `build/` is not touched. Flash it from
 <https://flash.daisy.audio> in Chrome, and flash `build/uebersaw.bin` again when you are done.
 
-For step-by-step scope settings and pictures, see the [RTC1002 test manual](rtc1002-test-manual.pdf).
-
 ## Controls in Scope Debug Mode
 
 | Control | Function |

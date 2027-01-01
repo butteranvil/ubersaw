@@ -2,8 +2,7 @@
 
 Do these in order. Stop at the first step that fails: later steps depend on it.
 
-With a scope, use the illustrated [RTC1002 test manual](rtc1002-test-manual.pdf): it has the hookup,
-the expected signals and a results sheet.
+With a scope, see [scope-debug.md](scope-debug.md).
 
 On the panel, `CV_1` to `CV_4` are the knobs (PITCH, DETUNE, MIX, TONE). The CV jacks are `CV_5`
 (1V/Oct), `CV_6` (detune), `CV_7` (mix) and `CV_8` (tone).
@@ -69,6 +68,6 @@ scale error, which would need per-unit calibration (not implemented).
 
 ## 5. CPU load
 
-Build the test firmware with `mise run build-scope`, flash `build-scope/uebersaw.bin`, and follow test
-8 in the [manual](rtc1002-test-manual.pdf) or [scope-debug.md](scope-debug.md). Check float mode too:
-it calls `powf` for every oscillator on every sample.
+Build the test firmware with `mise run build-scope`, flash `build-scope/uebersaw.bin`, and follow
+[scope-debug.md](scope-debug.md). Check float mode too: it calls `powf` for every oscillator on every
+sample.
